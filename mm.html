@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Moti Mummy ❤️</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Poppins", Arial, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        color: #4a1f2b;
+    }
+
+    .page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+        position: relative;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -30px;
+        font-size: 25px;
+        animation: float 7s linear infinite;
+        opacity: 0.7;
+        z-index: 0;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .card {
+        width: 100%;
+        max-width: 700px;
+        background: rgba(255,255,255,0.92);
+        border-radius: 30px;
+        padding: 45px 30px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(100, 30, 50, 0.25);
+        position: relative;
+        z-index: 2;
+        backdrop-filter: blur(10px);
+    }
+
+    .emoji {
+        font-size: 65px;
+        animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+
+    h1 {
+        font-size: clamp(38px, 8vw, 70px);
+        color: #e63968;
+        margin: 15px 0;
+        font-weight: 900;
+        text-shadow: 2px 3px 0 #ffd0dc;
+    }
+
+    .subtitle {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .click-btn {
+        border: none;
+        background: linear-gradient(135deg, #ff4f81, #ff7b54);
+        color: white;
+        padding: 17px 30px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(255, 79, 129, 0.35);
+        transition: 0.3s;
+    }
+
+    .click-btn:hover {
+        transform: scale(1.08);
+    }
+
+    .message {
+        display: none;
+        margin-top: 30px;
+        text-align: left;
+        animation: appear 1s ease;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message h2 {
+        text-align: center;
+        color: #e63968;
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .message p {
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+
+    .funny {
+        background: #fff1a8;
+        padding: 18px;
+        border-radius: 20px;
+        margin: 20px 0;
+        text-align: center;
+        font-weight: bold;
+        transform: rotate(-1deg);
+    }
+
+    .love-box {
+        background: linear-gradient(135deg, #ffe0e8, #fff);
+        border-radius: 22px;
+        padding: 22px;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .love-box span {
+        font-size: 35px;
+    }
+
+    .signature {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #e63968;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .show {
+        display: block;
+    }
+
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 15px;
+        top: -20px;
+        z-index: 10;
+        animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(720deg);
+        }
+    }
+
+    .cake {
+        font-size: 55px;
+        margin: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="card">
+
+        <div class="emoji">🎂</div>
+
+        <h1>MOTI MUMMY ❤️</h1>
+
+        <p class="subtitle">
+            🌸 Happy Birthday to the most special person in my life 🌸
+        </p>
+
+        <div class="cake">🎉 🥳 🎈 🎁 ❤️</div>
+
+        <button class="click-btn" onclick="openMessage()">
+            💌 Mummy, yahan click karo 💌
+        </button>
+
+        <div id="message" class="message">
+
+            <h2>❤️ Mummy, ek baat kehni hai... ❤️</h2>
+
+            <p>
+                Mummy, aap sirf meri mummy nahi ho...
+                aap meri <b>best friend, personal chef, doctor,
+                teacher, security guard, therapist aur full-time complaint department</b> ho 😂❤️
+            </p>
+
+            <p>
+                Kabhi kabhi aap daantti ho, kabhi gussa karti ho,
+                aur kabhi bolti ho <b>"Bas phone chala le, padhai toh karni nahi hai!"</b> 😂
+            </p>
+
+            <div class="funny">
+                😂 Official Announcement 😂<br><br>
+                Aaj Mummy ko koi kaam nahi karna!<br>
+                Aur haan...<br>
+                <b>Kitchen mein entry bhi banned hai! 👩‍🍳🚫</b><br><br>
+                ...bas 2 ghante ke liye 😭😂
+            </div>
+
+            <p>
+                Sach bolun toh, duniya mein bahut log milenge,
+                lekin <b>aap jaisa koi nahi milega.</b>
+            </p>
+
+            <p>
+                Aap meri life ki woh person ho jinke bina
+                main imagine bhi nahi kar sakta ki meri life kaisi hoti.
+                Aapne meri har choti-badi problem mein mera saath diya,
+                chahe main sahi tha ya galat.
+            </p>
+
+            <p>
+                Jab main khush hota hoon toh aap mujhse zyada khush hoti ho,
+                aur jab main sad hota hoon toh bina bole samajh jaati ho.
+                ❤️
+            </p>
+
+            <div class="love-box">
+                <span>🥹❤️</span>
+
+                <p>
+                    <b>
+                    Mummy, you are a VERY IMPORTANT PERSON
+                    in my life.
+                    </b>
+                </p>
+
+                <p>
+                    Aap meri duniya ka woh hissa ho
+                    jise main kabhi lose nahi karna chahta.
+                </p>
+
+                <p>
+                    I may not say it every day...
+                    but <b>I LOVE YOU SOOO MUCH. ❤️</b>
+                </p>
+            </div>
+
+            <p style="text-align:center; margin-top:25px;">
+                Aur haan Mummy...
+                <br>
+                <b>Aap thodi si moti ho... 😭😂</b>
+                <br>
+                Lekin mere liye duniya ki
+                <b>sabse pyaari moti mummy ho! ❤️😂</b>
+            </p>
+
+            <div class="signature">
+                Happy Birthday Mummy 🎂❤️<br>
+                Love you forever & always 🫶
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    // Open emotional message
+    function openMessage() {
+
+        document.getElementById("message").classList.add("show");
+
+        document.querySelector(".click-btn").innerHTML =
+            "❤️ I LOVE YOU MUMMY ❤️";
+
+        createConfetti();
+
+        // Scroll down smoothly
+        setTimeout(() => {
+            document.getElementById("message").scrollIntoView({
+                behavior: "smooth"
+            });
+        }, 300);
+    }
+
+    // Floating hearts
+    function createHeart() {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = ["❤️", "💖", "💕", "💗", "💓", "🌸"];
+
+        heart.innerHTML =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        heart.style.fontSize =
+            (18 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+    }
+
+    setInterval(createHeart, 500);
+
+    // Confetti
+    function createConfetti() {
+
+        const symbols = ["🎉", "🎊", "❤️", "💖", "✨", "🥳"];
+
+        for (let i = 0; i < 80; i++) {
+
+            const confetti = document.createElement("div");
+
+            confetti.className = "confetti";
+
+            confetti.innerHTML =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            confetti.style.left =
+                Math.random() * 100 + "vw";
+
+            confetti.style.fontSize =
+                (15 + Math.random() * 20) + "px";
+
+            confetti.style.animationDuration =
+                (2 + Math.random() * 3) + "s";
+
+            confetti.style.animationDelay =
+                Math.random() * 1.5 + "s";
+
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+    }
+
+</script>
+
+</body>
+</html>

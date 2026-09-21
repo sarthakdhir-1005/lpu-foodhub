@@ -1,0 +1,677 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Harmeet ❤️ Harjot | A Story</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #fff7f9);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts */
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 25px;
+            animation: float 8s linear infinite;
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .h1 { left: 10%; animation-delay: 1s; }
+        .h2 { left: 30%; animation-delay: 3s; }
+        .h3 { left: 55%; animation-delay: 5s; }
+        .h4 { left: 80%; animation-delay: 2s; }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero */
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .big-heart {
+            font-size: 100px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            font-size: 60px;
+            color: #e63963;
+            margin: 20px 0;
+        }
+
+        h2 {
+            color: #c9184a;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 19px;
+            line-height: 1.8;
+            margin: 10px auto;
+            max-width: 750px;
+        }
+
+        .subtitle {
+            font-size: 23px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 30px;
+            background: #e63963;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #c9184a;
+            transform: scale(1.08);
+        }
+
+        /* Sections */
+
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .card {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Memories */
+
+        .memory {
+            margin: 30px 0;
+            padding: 25px;
+            background: #fff0f4;
+            border-left: 6px solid #e63963;
+            border-radius: 15px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .memory:hover {
+            transform: translateX(8px);
+        }
+
+        .memory h3 {
+            color: #e63963;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* Shayari */
+
+        .shayari {
+            font-size: 25px;
+            color: #a4133c;
+            font-style: italic;
+            line-height: 2;
+        }
+
+        /* Motivation */
+
+        .motivation {
+            font-size: 21px;
+        }
+
+        .highlight {
+            color: #e63963;
+            font-weight: bold;
+        }
+
+        /* Hidden message */
+
+        #message {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #ffe0e9;
+            border-radius: 20px;
+            color: #a4133c;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #c9184a;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 16px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 42px;
+            }
+
+            h2 {
+                font-size: 27px;
+            }
+
+            p {
+                font-size: 17px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .big-heart {
+                font-size: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Floating Hearts -->
+
+    <div class="floating-heart h1">❤️</div>
+    <div class="floating-heart h2">💗</div>
+    <div class="floating-heart h3">💖</div>
+    <div class="floating-heart h4">❤️</div>
+
+
+    <!-- HERO -->
+
+    <header>
+
+        <div class="big-heart">❤️</div>
+
+        <h1>Harmeet...</h1>
+
+        <p class="subtitle">
+            Bhai, ek baar dil ki bhi sun le. 😭😂
+        </p>
+
+        <p>
+            Ye website tere liye hai,
+            kyunki duniya ke saamne tu chahe
+            kitna bhi <strong>"sigma"</strong> ban ja...
+            dil ke andar ki kahani kuch aur hi hai. 😎
+        </p>
+
+        <p>
+            Aur us kahani ka naam hai...
+            <strong>Harjot ❤️</strong>
+        </p>
+
+        <a href="#story" class="btn">
+            Story Dekh Bro 👀
+        </a>
+
+    </header>
+
+
+    <!-- STORY -->
+
+    <section id="story">
+
+        <h2>📖 The Story</h2>
+
+        <div class="card">
+
+            <div class="memory">
+
+                <h3>🌸 The First Day</h3>
+
+                <p>
+                    Pehle din jab Harjot kala suit paake aayi thi...
+                    shayad ussi din Harmeet ke dil ne quietly bola tha:
+                </p>
+
+                <p>
+                    <strong>
+                        "Bhai... kuch toh hai." ❤️
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <div class="memory">
+
+                <h3>👔 The Suit Promise</h3>
+
+                <p>
+                    Phir Harmeet ne confidence mein bola:
+                </p>
+
+                <p>
+                    <strong>
+                        "Main ise roz alag suit dunga." 😂❤️
+                    </strong>
+                </p>
+
+                <p>
+                    Bro... jo banda kisi ke suits tak yaad rakhe,
+                    woh baad mein kaise bol sakta hai:
+                </p>
+
+                <p>
+                    <strong>
+                        "I DON'T LIKE HER." 😎
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <div class="memory">
+
+                <h3>🥪 The Sandwich Incident</h3>
+
+                <p>
+                    Phir ek din Harmeet ne Harjot ko
+                    kisi aur ke saath sandwich khate hue dekh liya...
+                </p>
+
+                <p>
+                    Aur us din se ek legendary dialogue start hua:
+                </p>
+
+                <p>
+                    <strong>
+                        "I DON'T LIKE HER." 😎
+                    </strong>
+                </p>
+
+                <p>
+                    Lekin dil ke andar:
+                </p>
+
+                <p>
+                    <strong>
+                        "Bhai... mujhe toh wahi pasand hai." 💔
+                    </strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HEARTBREAK -->
+
+    <section>
+
+        <h2>💔 Dil Ki Kahani</h2>
+
+        <div class="card">
+
+            <div class="big-heart">💔</div>
+
+            <p class="shayari">
+                Thukra ke mera pyaar,<br>
+                mera dil tukdon mein zaroor hua...
+            </p>
+
+            <p class="shayari">
+                Lekin har tukda ek hi naam leta raha —<br>
+                <strong>Harjot ❤️</strong>
+            </p>
+
+            <br>
+
+            <p>
+                Kabhi-kabhi hum apni feelings ko
+                "I don't care" bolkar chhupane ki koshish karte hain.
+            </p>
+
+            <p>
+                Par sach ye hai:
+            </p>
+
+            <p>
+                <strong>
+                    Feelings ko chhupana cool nahi hota,
+                    unhe samajhna aur respect karna cool hota hai. ❤️
+                </strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MESSAGE TO HARMEET -->
+
+    <section>
+
+        <h2>❤️ Harmeet Ke Naam</h2>
+
+        <div class="card">
+
+            <p>
+                Harmeet bhai, ek simple si baat:
+            </p>
+
+            <p>
+                <span class="highlight">
+                    Kisi ko pasand karna galat nahi hai.
+                </span>
+            </p>
+
+            <p>
+                Pyaar feel karna weakness nahi hai.
+                Kisi ki care karna weakness nahi hai.
+            </p>
+
+            <p>
+                Aur apni feelings ko accept karna bhi weakness nahi hai.
+            </p>
+
+            <p>
+                Asli strength tab hai jab tum apne dil ki baat
+                honestly samajh sako.
+            </p>
+
+            <p>
+                Bas ek cheez hamesha yaad rakh:
+            </p>
+
+            <p>
+                ❤️ <strong>Respect</strong><br>
+                ❤️ <strong>Honesty</strong><br>
+                ❤️ <strong>Consent</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOTIVATION -->
+
+    <section>
+
+        <h2>🔥 Motivation For Harmeet</h2>
+
+        <div class="card">
+
+            <p class="motivation">
+                Zindagi mein har cheez humare according nahi hoti.
+            </p>
+
+            <p class="motivation">
+                Kabhi koi milta hai,
+                kabhi koi door chala jaata hai.
+            </p>
+
+            <p class="motivation">
+                Lekin iska matlab ye nahi
+                ki hum apne dil ko band kar dein.
+            </p>
+
+            <br>
+
+            <p>
+                💪 <strong>Girna normal hai.</strong>
+            </p>
+
+            <p>
+                💪 <strong>Heartbreak normal hai.</strong>
+            </p>
+
+            <p>
+                💪 <strong>Feelings hona normal hai.</strong>
+            </p>
+
+            <p>
+                ❤️ Lekin haar maan lena zaroori nahi.
+            </p>
+
+            <br>
+
+            <h2>
+                "Sigma banne se pehle,<br>
+                insaan banna zaroori hai." 😎❤️
+            </h2>
+
+            <p>
+                Agar Harjot tere liye special hai,
+                toh uski respect kar.
+            </p>
+
+            <p>
+                Apni feelings ko samajh,
+                aur jo bhi ho —
+                <strong>dil se aur honestly reh.</strong>
+            </p>
+
+            <p>
+                Result tere control mein nahi,
+                <strong>lekin teri honesty tere control mein hai.</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <section>
+
+        <h2>🌅 One Last Thing...</h2>
+
+        <div class="card">
+
+            <p>
+                Dil toot jaaye toh duniya khatam nahi hoti.
+            </p>
+
+            <p>
+                Kabhi dil tootega,
+                kabhi judega,
+                aur har baar tu thoda aur strong banega.
+            </p>
+
+            <p>
+                Isliye Harmeet...
+            </p>
+
+            <br>
+
+            <h2>
+                ❤️ Pyaar karna galat nahi.<br><br>
+
+                💪 Feelings accept karna galat nahi.<br><br>
+
+                🫶 Bas respect aur honesty kabhi mat chhodna.
+            </h2>
+
+            <button class="btn" onclick="showMessage()">
+                Dil Ki Baat Bol De ❤️
+            </button>
+
+            <div id="message">
+
+                Harmeet bhai... 😂❤️
+
+                <br><br>
+
+                Sigma baad mein banna,
+                pehle dil ki sun le.
+
+                <br><br>
+
+                Agar Harjot sach mein special hai,
+                toh apni feelings ko accept kar.
+
+                <br><br>
+
+                Bata dena hai toh respectfully bata,
+                aur jo bhi answer aaye,
+                uski respect kar.
+
+                <br><br>
+
+                Kyunki pyaar sirf paane ka naam nahi...
+                <br>
+                <strong>
+                    kisi ki khushi ki respect karne ka naam bhi hai. ❤️
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- END -->
+
+    <section>
+
+        <div class="card">
+
+            <div class="big-heart">❤️</div>
+
+            <h2>Harjot — A Memory, A Feeling, A Story</h2>
+
+            <p>
+                Kuch log zindagi mein aate hain
+                aur memories ban jaate hain.
+            </p>
+
+            <p>
+                Aur kuch log...
+                memories se bhi aage badhkar
+                <strong>zindagi ka hissa ban jaate hain.</strong>
+            </p>
+
+            <br>
+
+            <p>
+                Jo bhi ho,
+                jo bhi future ho,
+                ek cheez hamesha rahe:
+            </p>
+
+            <h2>
+                Respect ❤️
+            </h2>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Made with ❤️ by Harmeet ke dost
+        </p>
+
+        <p>
+            Mission: Sigma ko feelings accept karwana 😂
+        </p>
+
+        <p>
+            © 2026 — Harmeet & Harjot Story
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function showMessage() {
+
+            const message = document.getElementById("message");
+
+            message.style.display = "block";
+
+            message.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+```

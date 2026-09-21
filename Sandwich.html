@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Harmeet ❤️ Harjot</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: #07111f;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* MUSIC BUTTON */
+
+        .musicBtn {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 999;
+
+            padding: 14px 22px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: #00b7ff;
+            color: white;
+
+            font-size: 16px;
+            cursor: pointer;
+
+            box-shadow: 0 0 25px #00b7ff;
+
+            transition: 0.3s;
+        }
+
+        .musicBtn:hover {
+            transform: scale(1.08);
+        }
+
+
+        /* INTRO */
+
+        .intro {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #123a5a,
+                    #091c32 45%,
+                    #030a14 80%
+                );
+        }
+
+        .intro-content {
+            padding: 30px;
+        }
+
+        .intro-small {
+            font-size: 20px;
+            color: #b7efff;
+        }
+
+        .intro h1 {
+            margin-top: 20px;
+
+            font-size: clamp(45px, 8vw, 90px);
+
+            color: #52d6ff;
+
+            text-shadow:
+                0 0 15px #00b7ff,
+                0 0 40px #0077ff;
+        }
+
+        .intro-subtitle {
+            margin-top: 20px;
+
+            font-size: 21px;
+
+            color: #d8f7ff;
+        }
+
+        .start-btn {
+            margin-top: 40px;
+
+            padding: 16px 30px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: #00b7ff;
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            box-shadow: 0 0 30px #00b7ff;
+
+            transition: .3s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.1);
+        }
+
+
+        /* STORY */
+
+        .story {
+            min-height: 80vh;
+
+            padding: 100px 20px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    #030a14,
+                    #123d59
+                );
+        }
+
+        .story h2 {
+            font-size: clamp(38px, 6vw, 65px);
+
+            color: #73dcff;
+
+            text-shadow: 0 0 20px #00b7ff;
+        }
+
+        .story-card {
+            max-width: 750px;
+
+            margin: 45px auto;
+
+            padding: 40px;
+
+            border-radius: 25px;
+
+            background: #ffffff09;
+
+            border: 1px solid #3cbbe855;
+
+            box-shadow: 0 0 40px #008cff33;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .story-card p {
+            font-size: 20px;
+
+            line-height: 1.8;
+
+            color: #d7efff;
+        }
+
+
+        /* SANDWICH */
+
+        .sandwich-section {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #123d59,
+                    #030b16
+                );
+        }
+
+        .sandwich-section h2 {
+            font-size: 50px;
+
+            color: #9ee8ff;
+
+            text-shadow: 0 0 25px #00bfff;
+        }
+
+        .characters {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 80px;
+
+            margin-top: 70px;
+        }
+
+        .person {
+            text-align: center;
+        }
+
+        .head {
+            width: 120px;
+            height: 120px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            background: #f1ae89;
+
+            position: relative;
+        }
+
+        .hair {
+            position: absolute;
+
+            width: 125px;
+            height: 65px;
+
+            left: -2px;
+            top: -5px;
+
+            background: #171313;
+
+            border-radius: 60px 60px 20px 20px;
+        }
+
+        .body {
+            width: 145px;
+            height: 170px;
+
+            margin: -5px auto 0;
+
+            border-radius: 55px 55px 20px 20px;
+        }
+
+        .blue {
+            background: linear-gradient(#1769aa, #0c315d);
+        }
+
+        .pink {
+            background: linear-gradient(#e83d83, #8e174f);
+        }
+
+        .person h3 {
+            margin-top: 12px;
+
+            font-size: 25px;
+        }
+
+        .red-turban {
+            color: #ff4040;
+
+            font-weight: bold;
+
+            margin-top: 6px;
+
+            font-size: 14px;
+        }
+
+        .sandwich {
+            font-size: 80px;
+
+            animation: sandwichMove 1s infinite alternate;
+        }
+
+        @keyframes sandwichMove {
+
+            from {
+                transform: rotate(-10deg);
+            }
+
+            to {
+                transform: rotate(10deg);
+            }
+
+        }
+
+        .promise {
+            max-width: 650px;
+
+            margin-top: 50px;
+
+            font-size: 21px;
+
+            line-height: 1.8;
+
+            color: #d9f6ff;
+        }
+
+
+        /* HEARTBREAK */
+
+        .heartbreak {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #102b42,
+                    #020811
+                );
+
+            padding: 30px;
+        }
+
+        .heart-card {
+            max-width: 700px;
+
+            padding: 50px 35px;
+
+            border-radius: 30px;
+
+            background: #ffffff08;
+
+            border: 1px solid #3cbbe855;
+
+            box-shadow: 0 0 50px #008cff33;
+
+            backdrop-filter: blur(15px);
+        }
+
+        .broken-heart {
+            font-size: 100px;
+
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+        }
+
+        .heart-card h1 {
+            margin: 20px 0;
+
+            font-size: clamp(40px, 7vw, 65px);
+
+            color: #7ddfff;
+        }
+
+        .conversation {
+            margin-top: 30px;
+
+            text-align: left;
+        }
+
+        .conversation p {
+            margin: 20px 0;
+
+            padding: 15px 20px;
+
+            border-radius: 15px;
+
+            background: #ffffff08;
+
+            line-height: 1.6;
+
+            font-size: 18px;
+        }
+
+        .harjot-line {
+            border-left: 4px solid #ff4040;
+        }
+
+        .harmeet-line {
+            border-left: 4px solid #00b7ff;
+        }
+
+
+        /* FINAL */
+
+        .final {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    #020811,
+                    #06101e
+                );
+        }
+
+        .final-heart {
+            font-size: 110px;
+
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .final h1 {
+            margin-top: 25px;
+
+            font-size: clamp(45px, 8vw, 75px);
+
+            color: #a9c5d8;
+        }
+
+        .final p {
+            margin-top: 20px;
+
+            font-size: 21px;
+
+            color: #bfd7e6;
+        }
+
+        .end {
+            margin-top: 50px;
+
+            font-size: 25px;
+
+            letter-spacing: 8px;
+
+            color: #55aaff;
+        }
+
+
+        /* MOBILE */
+
+        @media(max-width: 700px) {
+
+            .characters {
+                gap: 20px;
+            }
+
+            .person {
+                transform: scale(.75);
+            }
+
+            .sandwich {
+                font-size: 55px;
+            }
+
+            .heart-card {
+                padding: 35px 20px;
+            }
+
+            .conversation p {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+
+    <source
+        src="romantic.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<button
+    class="musicBtn"
+    onclick="toggleMusic()">
+
+    🎵 Play Music
+
+</button>
+
+
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <div class="intro-content">
+
+        <div class="intro-small">
+            ✨ Some moments stay forever ✨
+        </div>
+
+        <h1>
+            Harmeet ❤️ Harjot
+        </h1>
+
+        <p class="intro-subtitle">
+            Promises, chai, masti aur ek unexpected heartbreak...
+        </p>
+
+        <button
+            class="start-btn"
+            onclick="startStory()">
+
+            💙 Start The Story
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- STORY -->
+
+<section class="story">
+
+    <h2>
+        💌 The Story
+    </h2>
+
+    <div class="story-card">
+
+        <p>
+
+            Kabhi-kabhi ek simple si meeting,
+            ek choti si smile aur kuch random
+            conversations ek beautiful story
+            ban jaati hain.
+
+            <br><br>
+
+            Harmeet aur Harjot ki story bhi
+            kuch aisi hi thi.
+
+            <br><br>
+
+            Thodi cute,
+            thodi crazy,
+            aur phir ek unexpected twist
+            se bhari hui. 💙
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- SANDWICH -->
+
+<section class="sandwich-section">
+
+    <h2>
+        🥪 The Sandwich Promise
+    </h2>
+
+    <div class="characters">
+
+        <!-- HARMEET -->
+
+        <div class="person">
+
+            <div class="head">
+
+                <div class="hair"></div>
+
+            </div>
+
+            <div class="body blue"></div>
+
+            <h3>
+                Harmeet
+            </h3>
+
+        </div>
+
+
+        <!-- SANDWICH -->
+
+        <div class="sandwich">
+            🥪
+        </div>
+
+
+        <!-- HARJOT -->
+
+        <div class="person">
+
+            <div class="head">
+
+                <div class="hair"></div>
+
+            </div>
+
+            <div class="body pink"></div>
+
+            <h3>
+                Harjot
+            </h3>
+
+            <div class="red-turban">
+                🔴 Red Turban
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="promise">
+
+        <p>
+            <b>Harmeet:</b>
+            “Tenu suit leke dunga... chal jaldi! 😎”
+        </p>
+
+        <br>
+
+        <p>
+            <b>Harmeet:</b>
+            “Tere layi sandwich vi leke aaya! 🥪”
+        </p>
+
+        <br>
+
+        <p>
+            <b>Harjot:</b>
+            “Oh... main taan kise hor da
+            sandwich kha gayi! 😂”
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- HEARTBREAK CONVERSATION -->
+
+<section class="heartbreak">
+
+    <div class="heart-card">
+
+        <div class="broken-heart">
+            💔
+        </div>
+
+        <h1>
+            Heartbreak...
+        </h1>
+
+
+        <div class="conversation">
+
+            <p class="harjot-line">
+
+                <b>Harjot:</b><br>
+
+                “Harmeet, mujhe tumse
+                ek baat kehni hai...”
+
+            </p>
+
+
+            <p class="harmeet-line">
+
+                <b>Harmeet:</b><br>
+
+                “Haan, bolo...
+                kya hua?”
+
+            </p>
+
+
+            <p class="harjot-line">
+
+                <b>Harjot:</b><br>
+
+                “Mujhe lagta hai humein
+                thoda alag sochna chahiye.”
+
+            </p>
+
+
+            <p class="harmeet-line">
+
+                <b>Harmeet:</b><br>
+
+                “Par maine toh tumhare
+                liye suit ka promise kiya tha... 😔”
+
+            </p>
+
+
+            <p class="harjot-line">
+
+                <b>Harjot:</b><br>
+
+                “Promise cute tha...
+                par dil ki baat alag hai.”
+
+            </p>
+
+
+            <p class="harmeet-line">
+
+                <b>Harmeet:</b><br>
+
+                “Toh sandwich ka kya hua?” 🥪
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div class="final-heart">
+        💔
+    </div>
+
+    <h1>
+        Harmeet
+    </h1>
+
+    <p>
+        “Kuch promises yaad reh jaate hain...”
+    </p>
+
+    <p>
+        “Aur kuch log sirf memories
+        ban jaate hain.”
+    </p>
+
+    <div class="end">
+        SOME STORIES HURT
+    </div>
+
+</section>
+
+
+
+<script>
+
+    const music =
+        document.getElementById("music");
+
+    const button =
+        document.querySelector(".musicBtn");
+
+
+    function toggleMusic() {
+
+        if (music.paused) {
+
+            music.play();
+
+            button.innerHTML =
+                "⏸️ Pause Music";
+
+        } else {
+
+            music.pause();
+
+            button.innerHTML =
+                "🎵 Play Music";
+
+        }
+
+    }
+
+
+    function startStory() {
+
+        document.querySelector(".story")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+        music.play()
+            .then(() => {
+
+                button.innerHTML =
+                    "⏸️ Pause Music";
+
+            })
+            .catch(() => {
+
+                button.innerHTML =
+                    "🎵 Play Music";
+
+            });
+
+    }
+
+</script>
+
+
+</body>
+</html>

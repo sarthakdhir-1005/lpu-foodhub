@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Maansi ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  background: #08000f;
+  color: white;
+}
+
+/* ---------- COMMON ---------- */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: 1s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.15);
+}
+
+/* ---------- FIRST SCREEN ---------- */
+
+#firstScreen {
+  background:
+    radial-gradient(circle at 50% 40%, #5d174f 0%, transparent 35%),
+    radial-gradient(circle at 20% 80%, #250047 0%, transparent 35%),
+    linear-gradient(135deg, #08000f, #16001f);
+}
+
+.firstContent {
+  width: 90%;
+  max-width: 800px;
+  animation: appear 1.5s ease;
+}
+
+.smallText {
+  font-size: 15px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #e9a8d3;
+  margin-bottom: 25px;
+}
+
+.question {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.05;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff, #ffb8df, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 35px rgba(255,100,190,.25);
+}
+
+.question span {
+  display: block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #ff82c8;
+  -webkit-text-fill-color: #ff82c8;
+}
+
+.clickBtn {
+  margin-top: 55px;
+  padding: 18px 48px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 100px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(15px);
+  color: white;
+  font-size: 17px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: .4s;
+  box-shadow: 0 0 30px rgba(255,50,170,.2);
+}
+
+.clickBtn:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: rgba(255,80,180,.2);
+  box-shadow: 0 0 50px rgba(255,50,180,.5);
+}
+
+/* ---------- SECOND SCREEN ---------- */
+
+#secondScreen {
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, #9c176b 0%, transparent 25%),
+    radial-gradient(circle at 10% 20%, #3c075e 0%, transparent 35%),
+    radial-gradient(circle at 90% 80%, #25004b 0%, transparent 35%),
+    #08000f;
+  transform: scale(1.15);
+}
+
+#secondScreen.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.name {
+  font-family: Georgia, serif;
+  font-size: clamp(80px, 18vw, 190px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 5px;
+  background: linear-gradient(
+    90deg,
+    #fff,
+    #ffc9ea,
+    #fff,
+    #ff9dd5
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(255,80,190,.6));
+  animation: nameGlow 3s ease-in-out infinite alternate;
+}
+
+.super {
+  margin-top: 15px;
+  font-size: clamp(20px, 4vw, 38px);
+  letter-spacing: 12px;
+  font-weight: 300;
+  color: #ffd5ec;
+}
+
+.crown {
+  font-size: 55px;
+  margin-bottom: 10px;
+  animation: float 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px gold);
+}
+
+/* ---------- PARTICLES ---------- */
+
+.particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: .6;
+  animation: twinkle 3s infinite alternate;
+}
+
+.p1 { left: 10%; top: 20%; }
+.p2 { left: 25%; top: 70%; animation-delay: .7s; }
+.p3 { left: 80%; top: 25%; animation-delay: 1.2s; }
+.p4 { left: 90%; top: 65%; animation-delay: 1.8s; }
+.p5 { left: 50%; top: 15%; animation-delay: .4s; }
+.p6 { left: 65%; top: 85%; animation-delay: 2s; }
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nameGlow {
+  from {
+    filter: drop-shadow(0 0 15px rgba(255,80,190,.4));
+  }
+  to {
+    filter: drop-shadow(0 0 45px rgba(255,80,190,.9));
+  }
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .15;
+    transform: scale(.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+/* ---------- HEARTS ---------- */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  animation: rise 7s linear infinite;
+  opacity: 0;
+}
+
+.h1 { left: 15%; animation-delay: 1s; }
+.h2 { left: 35%; animation-delay: 3s; }
+.h3 { left: 65%; animation-delay: 2s; }
+.h4 { left: 85%; animation-delay: 4s; }
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: .8;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating stars -->
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+<div class="particle p4"></div>
+<div class="particle p5"></div>
+<div class="particle p6"></div>
+
+<!-- Floating hearts -->
+<div class="heart h1">♡</div>
+<div class="heart h2">♥</div>
+<div class="heart h3">♡</div>
+<div class="heart h4">♥</div>
+
+
+<!-- FIRST SCREEN -->
+<section class="screen" id="firstScreen">
+
+  <div class="firstContent">
+
+    <div class="smallText">
+      There is only one answer...
+    </div>
+
+    <h1 class="question">
+      Who is the most
+      <span>beautiful person</span>
+      from heart & face?
+    </h1>
+
+    <button class="clickBtn" onclick="revealMaansi()">
+      CLICK TO FIND OUT ✨
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- SECOND SCREEN -->
+<section class="screen" id="secondScreen">
+
+  <div>
+
+    <div class="crown">👑</div>
+
+    <div class="name">
+      Maansi
+    </div>
+
+    <div class="super">
+      THE SUPER WOMAN
+    </div>
+
+  </div>
+
+</section>
+
+
+<script>
+function revealMaansi() {
+
+  const first = document.getElementById("firstScreen");
+  const second = document.getElementById("secondScreen");
+
+  first.classList.add("hidden");
+
+  setTimeout(() => {
+    second.classList.add("show");
+  }, 500);
+}
+</script>
+
+</body>
+</html>
