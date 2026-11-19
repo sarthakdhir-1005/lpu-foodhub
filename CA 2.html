@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart Bill</title>
+    <link rel="stylesheet" href="cart.css">
+
+    <style>
+        table {
+            width: 300px;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            padding: 8px;
+        }
+
+        #total {
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Shopping Cart Bill</h2>
+
+<div id="cart">
+    <span class="item">Pen - ₹455</span><br>
+    <span class="item">Bag - ₹334</span><br>
+    <span class="item">Book - ₹699</span>
+
+    <table>
+        <tr>
+            <th>Details</th>
+            <th>Amount</th>
+        </tr>
+
+        <tr class="row">
+            <td>Subtotal</td>
+            <td id="subtotal"></td>
+        </tr>
+
+        <tr class="row">
+            <td>Discount</td>
+            <td id="discount"></td>
+        </tr>
+
+        <tr class="row">
+            <td>Tax (18%)</td>
+            <td id="tax"></td>
+        </tr>
+
+        <tr id="total">
+            <td style="color:red;">Total</td>
+            <td id="bill"></td>
+        </tr>
+    </table>
+</div>
+
+<script>
+    let prices = [455,334,699];
+    const TAX = 0.22; // const cannot be reassigned
+
+    let total = 0;
+
+    for (let i = 0; i < prices.length; i++) {
+        total = total + prices[i];
+    }
+
+    let discount = 0;
+
+    if (total > 800) {
+        discount = total * 0.10;
+    }
+
+    let amount = total - discount;
+    let tax = amount * TAX;
+    let finalBill = amount + tax;
+
+    document.getElementById("subtotal").innerHTML = total;
+    document.getElementById("discount").innerHTML = discount.toFixed(2);
+    document.getElementById("tax").innerHTML = tax.toFixed(2);
+    document.getElementById("bill").innerHTML = finalBill.toFixed(2);
+</script>
+
+</body>
+</html>
+
+
