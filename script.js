@@ -1,4 +1,3 @@
-
 // ==========================================
 // LPU FOODHUB - COMPLETE JAVASCRIPT
 // ==========================================
@@ -230,848 +229,320 @@ const restaurants = [
 
 
 // ==========================================
-// 2. PAGE SWITCHING
+// ==========================================
+// LPU FOODHUB - INTERACTIVE DEMO FEATURES
 // ==========================================
 
-function hideAllPages() {
-
-    document.getElementById("homePage").style.display = "none";
-    document.getElementById("discoverPage").style.display = "none";
-    document.getElementById("restaurantPage").style.display = "none";
-    document.getElementById("recommendationPage").style.display = "none";
-    document.getElementById("dealsPage").style.display = "none";
-
-}
-
-
-function showHome() {
-
-    hideAllPages();
-
-    document.getElementById("homePage").style.display = "block";
-
-    displayHomeRestaurants();
-
-    window.scrollTo(0, 0);
-
-}
-
-
-function showDiscover() {
-
-    hideAllPages();
-
-    document.getElementById("discoverPage").style.display = "block";
-
-    document.getElementById("discoverSearch").value = "";
-
-    displayRestaurants(restaurants);
-
-    window.scrollTo(0, 0);
-
-}
-
-
-function showRecommendation() {
-
-    hideAllPages();
-
-    document.getElementById("recommendationPage").style.display = "block";
-
-    window.scrollTo(0, 0);
-
-}
-
-
-function showDeals() {
-
-    hideAllPages();
-
-    document.getElementById("dealsPage").style.display = "block";
-
-    displayDealRestaurants();
-
-    window.scrollTo(0, 0);
-
-}
-
-
-// ==========================================
-// 3. RESTAURANT CARDS
-// ==========================================
-
-function restaurantCard(restaurant) {
-
-    return `
-
-        <div class="restaurant-card">
-
-            <div class="restaurant-image">
-
-                <img
-                    src="${restaurant.image}"
-                    alt="${restaurant.name}"
-                >
-
-                ${
-                    restaurant.sponsored
-                    ? `<div class="sponsored">✨ Sponsored</div>`
-                    : ""
-                }
-
-                <button class="heart" type="button"
-                    onclick="toggleFavorite(event, ${restaurant.id})">
-                    ♡
-                </button>
-
-            </div>
-
-
-            <div class="restaurant-info">
-
-                <div class="restaurant-title">
-
-                    <h3>${restaurant.name}</h3>
-
-                    <span class="rating">
-                        ⭐ ${restaurant.rating}
-                    </span>
-
-                </div>
-
-
-                <p>
-                    ${restaurant.category}
-                    ·
-                    ${restaurant.location}
-                </p>
-
-
-                <div class="restaurant-bottom">
-
-                    <span>
-                        ⏱ ${restaurant.time}
-                    </span>
-
-                    <button
-                        class="view-menu"
-                        onclick="openRestaurant(${restaurant.id})">
-
-                        View Menu →
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-}
-
-
-// ==========================================
-// 4. DISPLAY RESTAURANTS
-// ==========================================
-
-function displayRestaurants(data) {
-
-    const container = document.getElementById("discoverRestaurants");
-
-    container.innerHTML = "";
-
-    if (data.length === 0) {
-
-        container.innerHTML = `
-            <div style="padding:30px;text-align:center;">
-                <h2>😕 No restaurants found</h2>
-                <p>Try searching for another food or restaurant.</p>
-            </div>
-        `;
-
-    } else {
-
-        data.forEach(function(restaurant) {
-
-            container.innerHTML += restaurantCard(restaurant);
-
-        });
-
+const STORAGE_KEYS = {
+    cart: "lpuFoodHubCart",
+    favorites: "lpuFoodHubFavorites",
+    reviews: "lpuFoodHubReviews",
+    order: "lpuFoodHubLatestOrder"
+};
+
+function readStorage(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch (error) {
+        return fallback;
     }
-
-    document.getElementById("resultCount").innerText =
-        data.length + " places found";
-
+}
+function saveStorage(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch (error) { console.warn("Local storage is unavailable", error); }
+}
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
 }
 
-
-function displayHomeRestaurants() {
-
-    const container = document.getElementById("homeRestaurants");
-
-    container.innerHTML = "";
-
-    restaurants.forEach(function(restaurant) {
-
-        container.innerHTML += restaurantCard(restaurant);
-
-    });
-
-}
-
-
-function displayDealRestaurants() {
-
-    const container = document.getElementById("dealRestaurants");
-
-    container.innerHTML = "";
-
-    restaurants.slice(0, 3).forEach(function(restaurant) {
-
-        container.innerHTML += restaurantCard(restaurant);
-
-    });
-
-}
-
-
-// ==========================================
-// 5. SEARCH RESTAURANTS AND FOOD
-// ==========================================
-
-function filterRestaurants() {
-
-    const search = document
-        .getElementById("discoverSearch")
-        .value
-        .toLowerCase()
-        .trim();
-
-    const filtered = restaurants.filter(function(restaurant) {
-
-        return (
-
-            restaurant.name.toLowerCase().includes(search) ||
-
-            restaurant.category.toLowerCase().includes(search) ||
-
-            restaurant.location.toLowerCase().includes(search) ||
-
-            restaurant.menu.some(function(food) {
-
-                return food[0].toLowerCase().includes(search);
-
-            })
-
-        );
-
-    });
-
-    displayRestaurants(filtered);
-
-}
-
-
-function homeSearch() {
-
-    const search = document.getElementById("homeSearch").value;
-
-    hideAllPages();
-
-    document.getElementById("discoverPage").style.display = "block";
-
-    document.getElementById("discoverSearch").value = search;
-
-    filterRestaurants();
-
-}
-
-
-function searchCategory(category) {
-
-    hideAllPages();
-
-    document.getElementById("discoverPage").style.display = "block";
-
-    document.getElementById("discoverSearch").value = category;
-
-    filterRestaurants();
-
-    window.scrollTo(0, 0);
-
-}
-
-
-// ==========================================
-// 6. FAVORITE RESTAURANTS
-// ==========================================
-
-const favoriteRestaurants = new Set();
-
-function toggleFavorite(event, id) {
-
-    event.stopPropagation();
-
-    const button = event.currentTarget;
-
-    if (favoriteRestaurants.has(id)) {
-
-        favoriteRestaurants.delete(id);
-
-        button.innerText = "♡";
-
-    } else {
-
-        favoriteRestaurants.add(id);
-
-        button.innerText = "♥";
-
-    }
-
-}
-
-
-// ==========================================
-// 7. OPEN RESTAURANT DETAILS
-// ==========================================
-
+let cart = readStorage(STORAGE_KEYS.cart, []);
+let favoriteRestaurants = new Set(readStorage(STORAGE_KEYS.favorites, []));
+let savedReviews = readStorage(STORAGE_KEYS.reviews, {});
+let latestOrder = readStorage(STORAGE_KEYS.order, null);
 let currentRestaurantId = null;
-
-
-function openRestaurant(id) {
-
-    const restaurant = restaurants.find(function(item) {
-
-        return item.id === id;
-
-    });
-
-    if (!restaurant) return;
-
-    currentRestaurantId = id;
-
-    hideAllPages();
-
-    document.getElementById("restaurantPage").style.display = "block";
-
-    const container = document.getElementById("restaurantDetails");
-
-    container.innerHTML = `
-
-        <div class="restaurant-hero">
-
-            <img
-                src="${restaurant.image}"
-                alt="${restaurant.name}"
-            >
-
-            <div class="restaurant-description">
-
-                <small style="color:#ff5a1f;">
-                    ${restaurant.category}
-                </small>
-
-                <h1>${restaurant.name}</h1>
-
-                <p>${restaurant.description}</p>
-
-                <div class="details-meta">
-
-                    <span>⭐ ${restaurant.rating}</span>
-
-                    <span>📍 ${restaurant.location}</span>
-
-                    <span>⏱ ${restaurant.time}</span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="tabs">
-
-            <button onclick="showMenuTab()">Menu</button>
-
-            <button onclick="showReviews()">Reviews</button>
-
-            <button onclick="showPhotos()">Photos</button>
-
-            <button onclick="showOffers()">Offers</button>
-
-        </div>
-
-
-        <div id="restaurantTabContent">
-
-            ${getMenuHTML(restaurant)}
-
-        </div>
-
-    `;
-
-    window.scrollTo(0, 0);
-
-}
-
-
-// ==========================================
-// 8. RESTAURANT MENU
-// ==========================================
-
-function getMenuHTML(restaurant) {
-
-    let html = `
-
-        <div class="menu-list">
-
-            <h2 style="margin-bottom:20px;">
-                Complete Food Menu
-            </h2>
-
-            <p style="color:#777;margin-bottom:20px;">
-                ${restaurant.menu.length} food items available
-            </p>
-
-    `;
-
-    restaurant.menu.forEach(function(food, index) {
-
-        const rating = food[2] || "—";
-
-        html += `
-
-            <div class="menu-item">
-
-                <div class="food-icon">
-
-                    ${index % 2 === 0 ? "🍽️" : "🥘"}
-
-                </div>
-
-                <div class="menu-item-info">
-
-                    <h3>${food[0]}</h3>
-
-                    <span>
-                        ${rating !== "—" ? "⭐ " + rating : "Student Menu"}
-                    </span>
-
-                </div>
-
-                <strong class="menu-price">
-                    ₹${food[1]}
-                </strong>
-
-            </div>
-
-        `;
-
-    });
-
-    html += `</div>`;
-
-    return html;
-
-}
-
-
-// ==========================================
-// 9. RESTAURANT TABS
-// ==========================================
-
-function showMenuTab() {
-
-    const restaurant = restaurants.find(function(r) {
-
-        return r.id === currentRestaurantId;
-
-    });
-
-    if (!restaurant) return;
-
-    document.getElementById("restaurantTabContent").innerHTML =
-        getMenuHTML(restaurant);
-
-}
-
-
-function showReviews() {
-
-    document.getElementById("restaurantTabContent").innerHTML = `
-
-        <div class="menu-list">
-
-            <h2>Student Reviews</h2>
-
-            <div class="menu-item">
-
-                <div class="food-icon">R</div>
-
-                <div class="menu-item-info">
-
-                    <h3>Rahul</h3>
-
-                    <span>⭐⭐⭐⭐⭐</span>
-
-                    <p>Great taste and good quantity!</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="menu-item">
-
-                <div class="food-icon">S</div>
-
-                <div class="menu-item-info">
-
-                    <h3>Simran</h3>
-
-                    <span>⭐⭐⭐⭐</span>
-
-                    <p>Prices are student friendly.</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="menu-item">
-
-                <div class="food-icon">A</div>
-
-                <div class="menu-item-info">
-
-                    <h3>Aman</h3>
-
-                    <span>⭐⭐⭐⭐</span>
-
-                    <p>Good option when you're in a hurry.</p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-}
-
-
-function showPhotos() {
-
-    document.getElementById("restaurantTabContent").innerHTML = `
-
-        <div style="
-            text-align:center;
-            background:white;
-            padding:70px;
-            border-radius:18px;
-        ">
-
-            <div style="font-size:60px;">📸</div>
-
-            <h2>Student Food Photos</h2>
-
-            <p style="color:#777;margin-top:10px;">
-                Real food photographs will appear here.
-            </p>
-
-        </div>
-
-    `;
-
-}
-
-
-function showOffers() {
-
-    document.getElementById("restaurantTabContent").innerHTML = `
-
-        <div style="
-            background:#fff0e8;
-            padding:35px;
-            border-radius:18px;
-            max-width:700px;
-        ">
-
-            <h2>🎉 Student Special</h2>
-
-            <p style="margin:10px 0;color:#666;">
-                Get 10% off on selected items.
-            </p>
-
-            <strong style="color:#ff5a1f;">
-                FOODHUB10
-            </strong>
-
-        </div>
-
-    `;
-
-}
-
-
-// ==========================================
-// 10. FOOD RECOMMENDATION SYSTEM
-// ==========================================
-
 let selectedBudget = "";
 let selectedTime = "";
 let selectedFood = "";
+let activeDiscoverFilter = "All";
 
-
-function selectOption(button, type) {
-
-    const buttons = button.parentElement.querySelectorAll("button");
-
-    buttons.forEach(function(btn) {
-
-        btn.classList.remove("selected");
-
+function getRestaurant(id) { return restaurants.find(r => r.id === Number(id)); }
+function hideAllPages() {
+    ["homePage", "discoverPage", "restaurantPage", "recommendationPage", "dealsPage", "cartPage", "favoritesPage"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
     });
-
-    button.classList.add("selected");
-
-    if (type === "budget") {
-
-        selectedBudget = button.innerText;
-
-    }
-
-    if (type === "time") {
-
-        selectedTime = button.innerText;
-
-    }
-
-    if (type === "food") {
-
-        selectedFood = button.innerText;
-
-    }
-
 }
-
-
-function getRecommendation() {
-
-    if (!selectedBudget || !selectedTime || !selectedFood) {
-
-        alert("Please select your budget, time and food preference!");
-
-        return;
-
-    }
-
-    const budget = selectedBudget.includes("100")
-        ? 100
-        : selectedBudget.includes("200")
-        ? 200
-        : 999999;
-
-    const foodPreference = selectedFood
-        .replace(/^[^\w]+/, "")
-        .trim()
-        .toLowerCase();
-
-    let matchingRestaurants = restaurants.filter(function(restaurant) {
-
-        const category = restaurant.category.toLowerCase();
-
-        const name = restaurant.name.toLowerCase();
-
-        if (foodPreference.includes("burger")) {
-            return category.includes("burger");
-        }
-
-        if (foodPreference.includes("pizza")) {
-            return category.includes("pizza");
-        }
-
-        if (foodPreference.includes("chinese")) {
-            return category.includes("chinese");
-        }
-
-        if (foodPreference.includes("cafe")) {
-            return category.includes("cafe") || name.includes("cafe");
-        }
-
-        return true;
-
-    });
-
-    let suitable = matchingRestaurants.filter(function(restaurant) {
-
-        return restaurant.menu.some(function(food) {
-
-            return food[1] <= budget;
-
-        });
-
-    });
-
-    if (suitable.length === 0) {
-
-        suitable = matchingRestaurants;
-
-    }
-
-    if (suitable.length === 0) {
-
-        suitable = restaurants;
-
-    }
-
-    const result = suitable[0];
-
-    const suitableFood = result.menu.find(function(food) {
-
-        return food[1] <= budget;
-
-    });
-
-    const container = document.getElementById("recommendationResult");
-
-    container.style.display = "grid";
-
-    container.innerHTML = `
-
-        <img
-            src="${result.image}"
-            alt="${result.name}"
-        >
-
-        <div class="recommendation-info">
-
-            <small style="color:#ff9a70;">
-                🎯 OUR RECOMMENDATION
-            </small>
-
-            <h2>${result.name}</h2>
-
-            <p>${result.description}</p>
-
-            <p style="margin-top:15px;">
-                ⭐ ${result.rating}
-                ·
-                ⏱ ${result.time}
-            </p>
-
-            ${
-                suitableFood
-                ? `<h3 style="margin-top:12px;">
-                    Try: ${suitableFood[0]} – ₹${suitableFood[1]}
-                   </h3>`
-                : ""
-            }
-
-            <button onclick="openRestaurant(${result.id})">
-                View Menu →
-            </button>
-
-        </div>
-
-    `;
-
+function showPage(id) {
+    hideAllPages();
+    const page = document.getElementById(id);
+    if (page) page.style.display = "block";
+    window.scrollTo(0, 0);
 }
+function showHome() { showPage("homePage"); displayHomeRestaurants(); }
+function showDiscover() {
+    showPage("discoverPage");
+    const search = document.getElementById("discoverSearch");
+    if (search) search.value = "";
+    activeDiscoverFilter = "All";
+    displayRestaurants(restaurants);
+}
+function showRecommendation() { showPage("recommendationPage"); }
+function showDeals() { showPage("dealsPage"); displayDealRestaurants(); }
+function showCart() { showPage("cartPage"); renderCart(); }
+function showFavorites() { showPage("favoritesPage"); renderFavorites(); }
 
-
-// ==========================================
-// 11. DISCOVER FILTER BUTTONS
-// ==========================================
-
+function restaurantCard(restaurant) {
+    const isFavorite = favoriteRestaurants.has(restaurant.id);
+    return `
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="${restaurant.image}" alt="${escapeHTML(restaurant.name)}" loading="lazy">
+                ${restaurant.sponsored ? '<div class="sponsored">✨ Sponsored</div>' : ""}
+                <button class="heart ${isFavorite ? "is-favorite" : ""}" type="button" aria-label="Save restaurant" onclick="toggleFavorite(event, ${restaurant.id})">${isFavorite ? "♥" : "♡"}</button>
+            </div>
+            <div class="restaurant-info">
+                <div class="restaurant-title"><h3>${escapeHTML(restaurant.name)}</h3><span class="rating">⭐ ${restaurant.rating}</span></div>
+                <p>${escapeHTML(restaurant.category)} · ${escapeHTML(restaurant.location)}</p>
+                <div class="restaurant-bottom"><span>⏱ ${escapeHTML(restaurant.time)}</span><button class="view-menu" onclick="openRestaurant(${restaurant.id})">View Menu →</button></div>
+            </div>
+        </div>`;
+}
+function displayRestaurants(data) {
+    const container = document.getElementById("discoverRestaurants");
+    if (!container) return;
+    container.innerHTML = data.length ? data.map(restaurantCard).join("") : '<div class="empty-state"><h2>😕 No restaurants found</h2><p>Try another food, restaurant or budget.</p></div>';
+    const count = document.getElementById("resultCount");
+    if (count) count.innerText = `${data.length} places found`;
+}
+function displayHomeRestaurants() {
+    const container = document.getElementById("homeRestaurants");
+    if (container) container.innerHTML = restaurants.map(restaurantCard).join("");
+}
+function displayDealRestaurants() {
+    const container = document.getElementById("dealRestaurants");
+    if (container) container.innerHTML = restaurants.slice(0, 3).map(restaurantCard).join("");
+}
+function filterRestaurants() {
+    const search = (document.getElementById("discoverSearch")?.value || "").toLowerCase().trim();
+    let filtered = restaurants.filter(r => r.name.toLowerCase().includes(search) || r.category.toLowerCase().includes(search) || r.location.toLowerCase().includes(search) || r.menu.some(food => food[0].toLowerCase().includes(search)));
+    filtered = applyDiscoverFilter(filtered, activeDiscoverFilter);
+    displayRestaurants(filtered);
+}
+function applyDiscoverFilter(data, filter) {
+    if (filter === "Under ₹100") return data.filter(r => r.menu.some(food => food[1] < 100));
+    if (filter.includes("4.0")) return data.filter(r => Number(r.rating) >= 4);
+    if (filter === "Nearby") return data.filter(r => r.location.toLowerCase().includes("block 38"));
+    if (filter === "Under ₹150") return data.filter(r => r.menu.some(food => food[1] <= 150));
+    return data;
+}
+function homeSearch() {
+    const search = document.getElementById("homeSearch")?.value || "";
+    showPage("discoverPage");
+    document.getElementById("discoverSearch").value = search;
+    activeDiscoverFilter = "All";
+    filterRestaurants();
+}
+function searchCategory(category) {
+    showPage("discoverPage");
+    document.getElementById("discoverSearch").value = category;
+    activeDiscoverFilter = "All";
+    filterRestaurants();
+}
 function setupFilters() {
-
-    const filterButtons = document.querySelectorAll(".filters button");
-
-    filterButtons.forEach(function(button) {
-
-        button.onclick = function() {
-
+    document.querySelectorAll(".filters button").forEach(button => {
+        button.addEventListener("click", () => {
             const filter = button.innerText.trim();
-
-            let filtered = restaurants;
-
-            if (filter === "Under ₹100") {
-
-                filtered = restaurants.filter(function(restaurant) {
-
-                    return restaurant.menu.some(function(food) {
-
-                        return food[1] < 100;
-
-                    });
-
-                });
-
-            }
-
-            else if (filter.includes("4.0")) {
-
-                filtered = restaurants.filter(function(restaurant) {
-
-                    return typeof restaurant.rating === "number"
-                        && restaurant.rating >= 4.0;
-
-                });
-
-            }
-
-            else if (filter === "Nearby") {
-
-                filtered = restaurants.filter(function(restaurant) {
-
-                    return restaurant.location.toLowerCase().includes("block 38");
-
-                });
-
-            }
-
-            else if (filter === "All") {
-
-                filtered = restaurants;
-
-            }
-
-            else if (filter === "Open Now") {
-
-                alert("Outlet opening hours are not available yet.");
-
+            if (filter === "Open Now") {
+                alert("Outlet opening hours are not connected in this demo yet.");
                 return;
-
             }
-
-            displayRestaurants(filtered);
-
-        };
-
+            activeDiscoverFilter = filter;
+            filterRestaurants();
+        });
     });
-
 }
 
+// Favorites / wishlist
+function toggleFavorite(event, id) {
+    event?.stopPropagation();
+    if (favoriteRestaurants.has(id)) favoriteRestaurants.delete(id);
+    else favoriteRestaurants.add(id);
+    saveStorage(STORAGE_KEYS.favorites, [...favoriteRestaurants]);
+    displayHomeRestaurants();
+    if (document.getElementById("discoverPage")?.style.display !== "none") filterRestaurants();
+    if (document.getElementById("favoritesPage")?.style.display !== "none") renderFavorites();
+}
+function renderFavorites() {
+    const container = document.getElementById("favoriteRestaurants");
+    if (!container) return;
+    const saved = restaurants.filter(r => favoriteRestaurants.has(r.id));
+    container.innerHTML = saved.length ? saved.map(restaurantCard).join("") : '<div class="empty-state"><h2>No saved restaurants yet</h2><p>Tap the ♡ on a restaurant card to save it here.</p><button class="primary-action" onclick="showDiscover()">Explore restaurants</button></div>';
+}
 
-// ==========================================
-// 12. INITIAL WEBSITE LOAD
-// ==========================================
+// Restaurant menu + cart actions
+function openRestaurant(id) {
+    const restaurant = getRestaurant(id);
+    if (!restaurant) return;
+    currentRestaurantId = restaurant.id;
+    showPage("restaurantPage");
+    const container = document.getElementById("restaurantDetails");
+    container.innerHTML = `
+        <div class="restaurant-hero"><img src="${restaurant.image}" alt="${escapeHTML(restaurant.name)}"><div class="restaurant-description"><small style="color:#ff5a1f">${escapeHTML(restaurant.category)}</small><h1>${escapeHTML(restaurant.name)}</h1><p>${escapeHTML(restaurant.description)}</p><div class="details-meta"><span>⭐ ${restaurant.rating}</span><span>📍 ${escapeHTML(restaurant.location)}</span><span>⏱ ${escapeHTML(restaurant.time)}</span></div></div></div>
+        <div class="tabs"><button onclick="showMenuTab()">Menu</button><button onclick="showReviews()">Reviews</button><button onclick="showPhotos()">Photos</button><button onclick="showOffers()">Offers</button></div>
+        <div id="restaurantTabContent">${getMenuHTML(restaurant)}</div>`;
+}
+function getMenuHTML(restaurant) {
+    return `<div class="menu-list"><h2 style="margin-bottom:20px">Complete Food Menu</h2><p style="color:#777;margin-bottom:20px">${restaurant.menu.length} food items available</p>${restaurant.menu.map((food, index) => `
+        <div class="menu-item"><div class="food-icon">${index % 2 === 0 ? "🍽️" : "🥘"}</div><div class="menu-item-info"><h3>${escapeHTML(food[0])}</h3><span>${food[2] && food[2] !== "—" ? "⭐ " + food[2] : "Student Menu"}</span></div><strong class="menu-price">₹${food[1]}</strong><button class="add-cart-btn" onclick="addToCart(${restaurant.id}, ${index})">＋ Add</button></div>`).join("")}</div>`;
+}
+function showMenuTab() { const r = getRestaurant(currentRestaurantId); if (r) document.getElementById("restaurantTabContent").innerHTML = getMenuHTML(r); }
+function cartItemKey(restaurantId, menuIndex) { return `${restaurantId}_${menuIndex}`; }
+function addToCart(restaurantId, menuIndex) {
+    const restaurant = getRestaurant(restaurantId);
+    const food = restaurant?.menu[menuIndex];
+    if (!restaurant || !food) return;
+    const key = cartItemKey(restaurantId, menuIndex);
+    const existing = cart.find(item => item.key === key);
+    if (existing) existing.quantity += 1;
+    else cart.push({ key, restaurantId, menuIndex, name: food[0], price: food[1], restaurantName: restaurant.name, quantity: 1 });
+    saveStorage(STORAGE_KEYS.cart, cart);
+    updateCartCount();
+    showToast(`${food[0]} added to cart`);
+}
+function changeQuantity(key, change) {
+    const item = cart.find(entry => entry.key === key);
+    if (!item) return;
+    item.quantity += change;
+    if (item.quantity <= 0) cart = cart.filter(entry => entry.key !== key);
+    saveStorage(STORAGE_KEYS.cart, cart);
+    renderCart(); updateCartCount();
+}
+function removeCartItem(key) {
+    cart = cart.filter(item => item.key !== key);
+    saveStorage(STORAGE_KEYS.cart, cart);
+    renderCart(); updateCartCount();
+}
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const el = document.getElementById("cartCount");
+    if (el) el.innerText = count;
+}
+function renderCart() {
+    const container = document.getElementById("cartContent");
+    if (!container) return;
+    if (!cart.length) {
+        container.innerHTML = '<div class="empty-state cart-empty"><div style="font-size:54px">🛒</div><h2>Your cart is empty</h2><p>Add something delicious from the campus menu.</p><button class="primary-action" onclick="showDiscover()">Browse food</button></div>';
+        return;
+    }
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    container.innerHTML = `<div class="cart-items">${cart.map(item => `<div class="cart-row"><div><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.restaurantName)} · ₹${item.price} each</p></div><div class="quantity-control"><button onclick="changeQuantity('${item.key}', -1)">−</button><strong>${item.quantity}</strong><button onclick="changeQuantity('${item.key}', 1)">＋</button></div><strong>₹${item.price * item.quantity}</strong><button class="remove-item" onclick="removeCartItem('${item.key}')">Remove</button></div>`).join("")}</div><aside class="cart-summary"><h2>Bill Summary</h2><div><span>Items (${cart.reduce((n,i)=>n+i.quantity,0)})</span><strong>₹${total}</strong></div><div><span>Delivery fee</span><strong>₹0</strong></div><hr><div class="cart-total"><span>Total</span><strong>₹${total}</strong></div><button class="primary-action" onclick="placeDemoOrder()">Place Demo Order</button><p class="demo-note">Demo only — no payment will be collected.</p></aside>`;
+}
+function placeDemoOrder() {
+    if (!cart.length) return;
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    latestOrder = { id: "FH" + Date.now().toString().slice(-7), items: cart.map(item => ({...item})), total, status: 0, createdAt: new Date().toLocaleString() };
+    saveStorage(STORAGE_KEYS.order, latestOrder);
+    cart = []; saveStorage(STORAGE_KEYS.cart, cart); updateCartCount();
+    renderCart(); renderOrderTracking();
+    showToast("Demo order placed successfully!");
+}
+function renderOrderTracking() {
+    const box = document.getElementById("orderTracking");
+    if (!box || !latestOrder) return;
+    const steps = ["Order placed", "Preparing", "Ready for pickup", "Completed"];
+    box.style.display = "block";
+    box.innerHTML = `<h2>Order tracking</h2><p class="order-id">Order #${latestOrder.id} · ${latestOrder.createdAt}</p><div class="tracking-steps">${steps.map((step, i) => `<div class="tracking-step ${i <= latestOrder.status ? "done" : ""}"><span>${i < latestOrder.status ? "✓" : i + 1}</span><strong>${step}</strong></div>`).join("")}</div><p class="demo-note">This is a simulated order status for your project demo.</p>${latestOrder.status < 3 ? `<button class="primary-action" onclick="advanceOrderStatus()">Update demo status →</button>` : "<strong class='completed-label'>Order completed ✓</strong>"}`;
+}
+function advanceOrderStatus() {
+    if (!latestOrder || latestOrder.status >= 3) return;
+    latestOrder.status += 1;
+    saveStorage(STORAGE_KEYS.order, latestOrder);
+    renderOrderTracking();
+}
 
-displayHomeRestaurants();
+// Student review demo (saved in this browser)
+function showReviews() {
+    const reviews = savedReviews[currentRestaurantId] || [];
+    document.getElementById("restaurantTabContent").innerHTML = `<div class="menu-list"><h2>Student Reviews</h2><form class="review-form" onsubmit="submitReview(event)"><label>Your name</label><input id="reviewName" maxlength="35" required placeholder="Enter your name"><label>Rating</label><select id="reviewRating"><option value="5">⭐⭐⭐⭐⭐ (5)</option><option value="4">⭐⭐⭐⭐ (4)</option><option value="3">⭐⭐⭐ (3)</option><option value="2">⭐⭐ (2)</option><option value="1">⭐ (1)</option></select><label>Your review</label><textarea id="reviewText" maxlength="250" required placeholder="Share your experience..."></textarea><button class="primary-action" type="submit">Submit review</button></form><div class="review-list">${reviews.length ? reviews.map(r => `<div class="menu-item"><div class="food-icon">${escapeHTML(r.name.charAt(0).toUpperCase())}</div><div class="menu-item-info"><h3>${escapeHTML(r.name)}</h3><span>${"⭐".repeat(r.rating)}</span><p>${escapeHTML(r.text)}</p></div></div>`).join("") : "<p>No student reviews yet. Be the first to review!</p>"}</div></div>`;
+}
+function submitReview(event) {
+    event.preventDefault();
+    const review = { name: document.getElementById("reviewName").value.trim(), rating: Number(document.getElementById("reviewRating").value), text: document.getElementById("reviewText").value.trim() };
+    if (!review.name || !review.text) return;
+    savedReviews[currentRestaurantId] = savedReviews[currentRestaurantId] || [];
+    savedReviews[currentRestaurantId].unshift(review);
+    saveStorage(STORAGE_KEYS.reviews, savedReviews);
+    showReviews(); showToast("Thanks! Your review was saved.");
+}
+function showPhotos() {
+    document.getElementById("restaurantTabContent").innerHTML = '<div class="empty-state"><div style="font-size:54px">📸</div><h2>Student Food Photos</h2><p>Real food photographs will appear here in a future version.</p></div>';
+}
+function showOffers() {
+    document.getElementById("restaurantTabContent").innerHTML = '<div class="offer-panel"><h2>🎉 Student Special</h2><p>Get 10% off on selected items.</p><strong>FOODHUB10</strong></div>';
+}
 
-displayRestaurants(restaurants);
+// Working food recommendation: budget + time + food type + actual menu items
+function selectOption(button, type) {
+    button.parentElement.querySelectorAll("button").forEach(btn => btn.classList.remove("selected"));
+    button.classList.add("selected");
+    if (type === "budget") selectedBudget = button.innerText;
+    if (type === "time") selectedTime = button.innerText;
+    if (type === "food") selectedFood = button.innerText;
+}
+function getRecommendation() {
+    if (!selectedBudget || !selectedTime || !selectedFood) {
+        alert("Please select your budget, time and food preference!"); return;
+    }
+    const budget = selectedBudget.includes("100") ? 100 : selectedBudget.includes("200") ? 200 : Infinity;
+    const maxTime = selectedTime.includes("10") ? 10 : selectedTime.includes("20") ? 20 : Infinity;
+    const preference = selectedFood.replace(/^[^\w]+/, "").trim().toLowerCase();
+    const matchesPreference = r => {
+        const text = `${r.category} ${r.name}`.toLowerCase();
+        if (preference.includes("burger")) return text.includes("burger");
+        if (preference.includes("pizza")) return text.includes("pizza");
+        if (preference.includes("chinese")) return text.includes("chinese");
+        if (preference.includes("cafe")) return text.includes("cafe");
+        if (preference.includes("south")) return text.includes("south indian") || text.includes("south city");
+        if (preference.includes("roll")) return text.includes("roll");
+        if (preference.includes("anything")) return true;
+        return true;
+    };
+    const candidates = restaurants.flatMap(r => r.menu.map((food, index) => ({ restaurant: r, food, index })));
+    let results = candidates.filter(x => x.food[1] <= budget && matchesPreference(x.restaurant));
+    if (Number.isFinite(maxTime)) results = results.filter(x => {
+        const minutes = parseInt(x.restaurant.time, 10);
+        return Number.isNaN(minutes) || minutes <= maxTime;
+    });
+    if (!results.length) results = candidates.filter(x => x.food[1] <= budget && matchesPreference(x.restaurant));
+    if (!results.length) results = candidates.filter(x => x.food[1] <= budget);
+    if (!results.length) results = candidates;
+    // Prefer the highest restaurant rating, then the lowest-priced item within the chosen budget.
+    results.sort((a, b) => Number(b.restaurant.rating) - Number(a.restaurant.rating) || a.food[1] - b.food[1]);
+    const pick = results[0];
+    const container = document.getElementById("recommendationResult");
+    container.style.display = "grid";
+    container.innerHTML = `<img src="${pick.restaurant.image}" alt="${escapeHTML(pick.restaurant.name)}"><div class="recommendation-info"><small style="color:#ff9a70">🎯 OUR RECOMMENDATION</small><h2>${escapeHTML(pick.food[0])}</h2><p>From ${escapeHTML(pick.restaurant.name)} · ${escapeHTML(pick.restaurant.location)}</p><p style="margin-top:12px">⭐ ${pick.restaurant.rating} · ⏱ ${escapeHTML(pick.restaurant.time)}</p><h3 style="margin-top:12px">₹${pick.food[1]}</h3><button onclick="openRestaurant(${pick.restaurant.id})">View Menu →</button><button class="recommend-add-btn" onclick="addToCart(${pick.restaurant.id}, ${pick.index})">＋ Add to Cart</button></div>`;
+}
+function showToast(message) {
+    let toast = document.getElementById("foodhubToast");
+    if (!toast) { toast = document.createElement("div"); toast.id = "foodhubToast"; toast.className = "foodhub-toast"; document.body.appendChild(toast); }
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("visible"), 2200);
+}
 
-displayDealRestaurants();
-
-setupFilters();
-
-showHome();
-
-
-// ==========================================
-// LPU FOODHUB JAVASCRIPT COMPLETE
-// ==========================================
+// Initial render
+function initializeFoodHub() {
+    displayHomeRestaurants();
+    displayRestaurants(restaurants);
+    displayDealRestaurants();
+    setupFilters();
+    updateCartCount();
+    if (latestOrder) renderOrderTracking();
+    showHome();
+}
+document.addEventListener("DOMContentLoaded", initializeFoodHub);

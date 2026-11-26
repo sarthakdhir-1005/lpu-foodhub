@@ -1,19 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>LPU FoodHub</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+<!-- ================= NAVBAR ================= -->
+
 <nav class="navbar">
+
     <div class="logo" onclick="showHome()">
         <div class="logo-icon">🍴</div>
+
         <div>
             <h2>LPU FoodHub</h2>
             <span>Campus Food Discovery</span>
@@ -24,24 +28,38 @@
         <button onclick="showHome()">Home</button>
         <button onclick="showDiscover()">Discover</button>
         <button onclick="showDeals()">Deals</button>
-        <button onclick="showRecommendation()">What Should I Eat?</button>
+        <button onclick="showRecommendation()">
+            What Should I Eat?
+        </button>
+        <button onclick="showFavorites()">♡ Saved</button>
     </div>
 
     <div class="nav-right">
         <span>📍 LPU Campus</span>
+        <button class="cart-nav-btn" onclick="showCart()">🛒 Cart <span id="cartCount">0</span></button>
         <button class="login-btn">👤 Login</button>
     </div>
+
 </nav>
 
 
-<!-- HOME PAGE -->
+<!-- ================= HOME PAGE ================= -->
+
 <div id="homePage">
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="badge">✨ Made for LPU Students</div>
+    <!-- HERO -->
 
-            <h1>Hungry?<br>
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                ✨ Made for LPU Students
+            </div>
+
+            <h1>
+                Hungry?
+                <br>
                 <span>We've got you covered.</span> 🍔
             </h1>
 
@@ -52,690 +70,555 @@
             </p>
 
             <div class="search-box">
+
                 <span>🔍</span>
-                <input id="homeSearch" type="text"
+
+                <input
+                    id="homeSearch"
+                    type="text"
                     placeholder="Search food, restaurants or dishes..."
-                    oninput="homeSearchFunction()">
-                <button onclick="showDiscover()">Search</button>
+                    onkeyup="homeSearch()"
+                >
+
+                <button onclick="showDiscover()">
+                    Search
+                </button>
+
             </div>
 
             <div class="stats">
-                <div><strong>50+</strong><span>Food Options</span></div>
-                <div><strong>20+</strong><span>Campus Outlets</span></div>
-                <div><strong>1K+</strong><span>Student Reviews</span></div>
+
+                <div>
+                    <strong>50+</strong>
+                    <span>Food Options</span>
+                </div>
+
+                <div>
+                    <strong>20+</strong>
+                    <span>Campus Outlets</span>
+                </div>
+
+                <div>
+                    <strong>1K+</strong>
+                    <span>Student Reviews</span>
+                </div>
+
             </div>
+
         </div>
 
+
         <div class="hero-image">
+
             <div class="floating-card">
-                <div class="floating-icon">🍔</div>
+
+                <div class="floating-icon">
+                    🍔
+                </div>
+
                 <div>
                     <strong>Popular right now</strong>
                     <small>Cheese Burger</small>
                 </div>
+
                 <b>⭐ 4.7</b>
+
             </div>
+
         </div>
+
     </section>
 
 
     <!-- CATEGORIES -->
+
     <section class="section">
+
         <div class="section-heading">
+
             <div>
                 <small>EXPLORE</small>
                 <h2>What are you craving?</h2>
             </div>
-            <button onclick="showDiscover()">View all →</button>
+
+            <button onclick="showDiscover()">
+                View all →
+            </button>
+
         </div>
 
+
         <div class="categories">
-            <div class="category" onclick="searchCategory('Burger')">
-                <span>🍔</span><strong>Burgers</strong>
+
+            <div class="category"
+                 onclick="searchCategory('Burger')">
+                <span>🍔</span>
+                <strong>Burgers</strong>
             </div>
-            <div class="category" onclick="searchCategory('Pizza')">
-                <span>🍕</span><strong>Pizza</strong>
+
+            <div class="category"
+                 onclick="searchCategory('Pizza')">
+                <span>🍕</span>
+                <strong>Pizza</strong>
             </div>
-            <div class="category" onclick="searchCategory('Chinese')">
-                <span>🍜</span><strong>Chinese</strong>
+
+            <div class="category"
+                 onclick="searchCategory('Chinese')">
+                <span>🍜</span>
+                <strong>Chinese</strong>
             </div>
-            <div class="category" onclick="searchCategory('Cafe')">
-                <span>☕</span><strong>Cafe</strong>
+
+            <div class="category"
+                 onclick="searchCategory('Cafe')">
+                <span>☕</span>
+                <strong>Cafe</strong>
             </div>
-            <div class="category" onclick="searchCategory('South Indian')">
-                <span>🥞</span><strong>South Indian</strong>
+
+            <div class="category">
+                <span>🥗</span>
+                <strong>Healthy</strong>
             </div>
-            <div class="category" onclick="searchCategory('Rolls')">
-                <span>🌯</span><strong>Rolls</strong>
+
+            <div class="category">
+                <span>🍰</span>
+                <strong>Desserts</strong>
             </div>
+
         </div>
+
     </section>
 
 
     <!-- POPULAR RESTAURANTS -->
+
     <section class="section">
+
         <div class="section-heading">
+
             <div>
                 <small>CAMPUS FAVORITES</small>
                 <h2>Popular near you</h2>
             </div>
-            <button onclick="showDiscover()">See all →</button>
+
+            <button onclick="showDiscover()">
+                See all →
+            </button>
+
         </div>
 
-        <div class="restaurant-grid" id="homeRestaurants"></div>
+
+        <div class="restaurant-grid" id="homeRestaurants">
+
+            <!-- Restaurant cards generated by JavaScript -->
+
+        </div>
+
     </section>
 
 
     <!-- RECOMMENDATION BANNER -->
+
     <section class="recommend-banner">
+
         <div>
-            <div class="badge">✨ Smart Recommendation</div>
+
+            <div class="badge">
+                ✨ Smart Recommendation
+            </div>
+
             <h2>Don't know what to eat?</h2>
+
             <p>
                 Tell us your budget, preference and
                 available time. We'll help you find
                 something suitable.
             </p>
-            <button onclick="showRecommendation()">Find My Food →</button>
+
+            <button onclick="showRecommendation()">
+                Find My Food →
+            </button>
+
         </div>
-        <div class="big-emoji">🍕</div>
+
+        <div class="big-emoji">
+            🍕
+        </div>
+
     </section>
+
 </div>
 
 
-<!-- DISCOVER PAGE -->
+<!-- ================= DISCOVER PAGE ================= -->
+
 <div id="discoverPage" class="page">
+
     <div class="page-heading">
+
         <small>DISCOVER</small>
+
         <h1>Find your next meal</h1>
-        <p>Search and compare food options across campus.</p>
+
+        <p>
+            Search and compare food options across campus.
+        </p>
+
     </div>
+
 
     <div class="discover-search">
+
         <span>🔍</span>
-        <input id="discoverSearch" type="text"
+
+        <input
+            id="discoverSearch"
+            type="text"
             placeholder="Search food or restaurant..."
-            oninput="filterRestaurants()">
-        <button onclick="clearSearch()">✖ Clear</button>
+            onkeyup="filterRestaurants()"
+        >
+
+        <button>
+            ⚙ Filters
+        </button>
+
     </div>
+
 
     <div class="filters">
-        <button onclick="filterByPrice(100)">Under ₹100</button>
-        <button onclick="filterByRating()">⭐ 4.0+</button>
-        <button onclick="showAllRestaurants()">All</button>
+
+        <button>All</button>
+        <button>Under ₹100</button>
+        <button>⭐ 4.0+</button>
+        <button>Open Now</button>
+        <button>Nearby</button>
+
     </div>
+
 
     <div class="results-heading">
-        <strong id="resultCount">6 places found</strong>
-        <span>Sorted by popularity</span>
+
+        <strong id="resultCount">
+            4 places found
+        </strong>
+
+        <span>
+            Sorted by popularity
+        </span>
+
     </div>
 
-    <div class="restaurant-grid" id="discoverRestaurants"></div>
+
+    <div
+        class="restaurant-grid"
+        id="discoverRestaurants">
+    </div>
+
 </div>
 
 
-<!-- RESTAURANT DETAILS PAGE -->
+<!-- ================= RESTAURANT PAGE ================= -->
+
 <div id="restaurantPage" class="page">
-    <button class="back-button" onclick="showDiscover()">
+
+    <button class="back-button"
+            onclick="showDiscover()">
         ← Back to Discover
     </button>
-    <div id="restaurantDetails"></div>
+
+
+    <div id="restaurantDetails">
+
+        <!-- JavaScript will insert details -->
+
+    </div>
+
 </div>
 
 
-<!-- RECOMMENDATION PAGE -->
+<!-- ================= RECOMMENDATION PAGE ================= -->
+
 <div id="recommendationPage" class="page">
+
     <div class="recommend-heading">
-        <div class="badge">✨ Food Recommendation</div>
-        <h1>What Should I Eat? 🎯</h1>
-        <p>Answer three quick questions and we'll find something for you.</p>
+
+        <div class="badge">
+            ✨ Food Recommendation
+        </div>
+
+        <h1>
+            What Should I Eat? 🎯
+        </h1>
+
+        <p>
+            Answer three quick questions and
+            we'll find something for you.
+        </p>
+
     </div>
+
 
     <div class="recommend-form">
+
         <div class="question">
+
             <h3>1. What's your budget?</h3>
+
             <div class="options">
-                <button onclick="selectOption(this,'budget','100')">₹100</button>
-                <button onclick="selectOption(this,'budget','200')">₹200</button>
-                <button onclick="selectOption(this,'budget','300')">₹300+</button>
+
+                <button onclick="selectOption(this,'budget')">
+                    ₹100
+                </button>
+
+                <button onclick="selectOption(this,'budget')">
+                    ₹200
+                </button>
+
+                <button onclick="selectOption(this,'budget')">
+                    ₹300+
+                </button>
+
             </div>
+
         </div>
 
+
         <div class="question">
+
             <h3>2. How much time do you have?</h3>
+
             <div class="options">
-                <button onclick="selectOption(this,'time','10')">⏱ 10 min</button>
-                <button onclick="selectOption(this,'time','20')">⏱ 20 min</button>
-                <button onclick="selectOption(this,'time','30')">⏱ 30+ min</button>
+
+                <button onclick="selectOption(this,'time')">
+                    ⏱ 10 min
+                </button>
+
+                <button onclick="selectOption(this,'time')">
+                    ⏱ 20 min
+                </button>
+
+                <button onclick="selectOption(this,'time')">
+                    ⏱ 30+ min
+                </button>
+
             </div>
+
         </div>
+
 
         <div class="question">
+
             <h3>3. What do you feel like eating?</h3>
+
             <div class="options">
-                <button onclick="selectOption(this,'food','Burger')">🍔 Burgers</button>
-                <button onclick="selectOption(this,'food','Pizza')">🍕 Pizza</button>
-                <button onclick="selectOption(this,'food','Chinese')">🍜 Chinese</button>
-                <button onclick="selectOption(this,'food','Cafe')">☕ Cafe</button>
+
+                <button onclick="selectOption(this,'food')">
+                    🍔 Burgers
+                </button>
+
+                <button onclick="selectOption(this,'food')">
+                    🍕 Pizza
+                </button>
+
+                <button onclick="selectOption(this,'food')">
+                    🍜 Chinese
+                </button>
+
+                <button onclick="selectOption(this,'food')">
+                    ☕ Cafe
+                </button>
+
+                <button onclick="selectOption(this,'food')">
+                    🥞 South Indian
+                </button>
+
+                <button onclick="selectOption(this,'food')">
+                    🌯 Rolls
+                </button>
+
+                <button onclick="selectOption(this,'food')">
+                    🍽️ Anything
+                </button>
+
             </div>
+
         </div>
 
-        <button class="find-food" onclick="getRecommendation()">
+
+        <button
+            class="find-food"
+            onclick="getRecommendation()">
+
             ✨ Find My Food
+
         </button>
+
     </div>
 
-    <div id="recommendationResult" class="recommendation-result"></div>
+
+    <div
+        id="recommendationResult"
+        class="recommendation-result">
+
+    </div>
+
 </div>
 
 
-<!-- DEALS PAGE -->
+<!-- ================= DEALS PAGE ================= -->
+
 <div id="dealsPage" class="page">
+
     <div class="page-heading">
+
         <small>OFFERS</small>
-        <h1>Student Deals 🎉</h1>
-        <p>Save more while eating on campus.</p>
+
+        <h1>
+            Student Deals 🎉
+        </h1>
+
+        <p>
+            Save more while eating on campus.
+        </p>
+
     </div>
+
 
     <div class="deal-grid">
+
         <div class="deal-card orange">
+
             <span>🔥 LIMITED OFFER</span>
+
             <h2>10% OFF</h2>
-            <p>Get 10% off at Campus Café.</p>
+
+            <p>
+                Get 10% off at Campus Café.
+            </p>
+
             <strong>FOODHUB10</strong>
+
         </div>
+
 
         <div class="deal-card black">
+
             <span>🍔 STUDENT SPECIAL</span>
+
             <h2>Burger + Fries</h2>
-            <p>Combo starting from ₹149.</p>
+
+            <p>
+                Combo starting from ₹149.
+            </p>
+
             <strong>BURGER149</strong>
+
         </div>
+
 
         <div class="deal-card purple">
+
             <span>🍕 PIZZA DEAL</span>
+
             <h2>₹50 OFF</h2>
-            <p>On selected pizzas.</p>
+
+            <p>
+                On selected pizzas.
+            </p>
+
             <strong>PIZZA50</strong>
+
         </div>
+
     </div>
 
-    <h2 class="featured-title">Featured Outlets</h2>
-    <div class="restaurant-grid" id="dealRestaurants"></div>
+
+    <h2 class="featured-title">
+        Featured Outlets
+    </h2>
+
+
+    <div
+        class="restaurant-grid"
+        id="dealRestaurants">
+    </div>
+
 </div>
 
 
-<!-- FOOTER -->
-<footer>
-    <div>
-        <h3>🍴 LPU FoodHub</h3>
-        <p>Discover. Compare. Decide. Eat.</p>
+
+
+<!-- ================= CART PAGE ================= -->
+<div id="cartPage" class="page">
+    <div class="page-heading">
+        <small>YOUR ORDER</small>
+        <h1>Shopping Cart 🛒</h1>
+        <p>Review your items before placing a demo order.</p>
     </div>
+    <div id="cartContent" class="cart-layout"></div>
+    <div id="orderTracking" class="order-tracking" style="display:none"></div>
+</div>
+
+<!-- ================= SAVED PAGE ================= -->
+<div id="favoritesPage" class="page">
+    <div class="page-heading">
+        <small>YOUR PICKS</small>
+        <h1>Saved Restaurants ♡</h1>
+        <p>Your favourite campus food spots in one place.</p>
+    </div>
+    <div id="favoriteRestaurants" class="restaurant-grid"></div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
     <div>
+
+        <h3>🍴 LPU FoodHub</h3>
+
+        <p>
+            Discover. Compare. Decide. Eat.
+        </p>
+
+    </div>
+
+
+    <div>
+
         <strong>For Students</strong>
+
         <p>Discover food</p>
         <p>Compare prices</p>
         <p>Share reviews</p>
+
     </div>
+
+
     <div>
+
         <strong>For Vendors</strong>
+
         <p>Promote your outlet</p>
         <p>Manage your menu</p>
         <p>Reach students</p>
+
     </div>
+
+
     <div>
+
         <strong>Revenue Model</strong>
+
         <p>Sponsored listings</p>
         <p>Promoted deals</p>
         <p>Future ordering commission</p>
+
     </div>
+
 </footer>
 
 
-<!-- ALL JAVASCRIPT IS INSIDE THIS HTML FILE -->
-<script>
-
-// RESTAURANT DATA
-const restaurants = [
-
-    {
-        id: "campus-cafe",
-        name: "Campus Café",
-        location: "Uni Mall",
-        category: "Cafe",
-        rating: 4.6,
-        emoji: "☕",
-        price: "₹69 - ₹99",
-        menu: [
-            ["Cold Coffee",89],
-            ["Veg Sandwich",99],
-            ["Cheese Maggi",79],
-            ["Masala Fries",69]
-        ]
-    },
-
-    {
-        id: "burger-point",
-        name: "Burger Point",
-        location: "Block 32",
-        category: "Burgers & Fast Food",
-        rating: 4.5,
-        emoji: "🍔",
-        price: "₹79 - ₹169",
-        menu: [
-            ["Classic Burger",129],
-            ["Cheese Burger",149],
-            ["Crispy Chicken Burger",169],
-            ["French Fries",79]
-        ]
-    },
-
-    {
-        id: "pizza-hub",
-        name: "Pizza Hub",
-        location: "Food Court",
-        category: "Pizza",
-        rating: 4.4,
-        emoji: "🍕",
-        price: "₹129 - ₹249",
-        menu: [
-            ["Margherita Pizza",199],
-            ["Farmhouse Pizza",249],
-            ["Paneer Pizza",229],
-            ["Garlic Bread",129]
-        ]
-    },
-
-    {
-        id: "chinese-corner",
-        name: "Chinese Corner",
-        location: "Block 35",
-        category: "Chinese",
-        rating: 4.3,
-        emoji: "🍜",
-        price: "₹99 - ₹149",
-        menu: [
-            ["Veg Hakka Noodles",119],
-            ["Veg Momos",99],
-            ["Fried Rice",109],
-            ["Chilli Paneer",149]
-        ]
-    },
-
-    {
-        id: "kathi-rolls",
-        name: "Kathi Rolls",
-        location: "Near Block 38",
-        category: "Rolls & Fast Food",
-        rating: 4.5,
-        emoji: "🌯",
-        price: "₹60 - ₹110",
-        menu: [
-            ["Malai Mix Veg Roll",80],
-            ["Single Veg Roll",60],
-            ["Double Veg Roll",90],
-            ["Single Mix Veg Paneer Roll",80],
-            ["Double Mix Veg Paneer Roll",100],
-            ["Single Paneer Roll",80],
-            ["Double Paneer Roll",100],
-            ["Single Paneer Malai Tikka Roll",90],
-            ["Double Paneer Malai Tikka Roll",110],
-            ["Paneer Tikka Roll",90],
-            ["Double Paneer Tikka Roll",110],
-            ["Tawa Paneer Roll",90],
-            ["Double Tawa Paneer Roll",110],
-            ["Single Paneer Bhurji Roll",90],
-            ["Double Paneer Bhurji Roll",110],
-            ["Single Chilli Paneer Roll",90],
-            ["Double Chilli Paneer Roll",110],
-            ["Single Mint Malai Paneer",90],
-            ["Double Mint Malai Paneer",110],
-            ["Single Kali Mirchi Paneer",90],
-            ["Double Kali Mirchi Paneer",110],
-            ["Single Korma Malai Paneer",90],
-            ["Double Korma Malai Paneer",110],
-            ["Single Achari Paneer Roll",90],
-            ["Double Achari Paneer Roll",110],
-            ["Single Green Chilli Chaap Roll",90],
-            ["Double Green Chilli Chaap Roll",110],
-            ["Single Afghani Chaap Roll",90],
-            ["Double Afghani Chaap Roll",110],
-            ["Single Malai Chaap Roll",90],
-            ["Double Malai Chaap Roll",110],
-            ["Single Masala Chaap Roll",90],
-            ["Double Masala Chaap Roll",110],
-            ["Single Achari Chaap Roll",90],
-            ["Double Achari Chaap Roll",110],
-            ["Single Red Chilli Chaap Roll",90],
-            ["Double Red Chilli Chaap Roll",110],
-            ["Single Tandoori Chaap Roll",100],
-            ["Double Tandoori Chaap Roll",110],
-            ["Single Veg Noodles Roll",70],
-            ["Double Veg Noodles Roll",90],
-            ["Mix Veg Cheese Roll",80],
-            ["Paneer Cheese Roll",90],
-            ["Soya Chap Cheese Roll",90],
-            ["Mushroom Cheese Roll",80],
-            ["Single Korma Mushroom",80],
-            ["Double Korma Mushroom",90]
-        ]
-    },
-
-    {
-        id: "south-city-cafe",
-        name: "South City Cafe",
-        location: "Near Block 38",
-        category: "South Indian",
-        rating: 4.6,
-        emoji: "🥞",
-        price: "₹25 - ₹200",
-        menu: [
-            ["Plain Dosa",60],
-            ["Paper Dosa",60],
-            ["Butter Dosa",80],
-            ["Masala Dosa",80],
-            ["Onion Dosa",90],
-            ["Ghee Masala Dosa",90],
-            ["Ghee Podi Plain Dosa",100],
-            ["Ghee Podi Masala Dosa",100],
-            ["Butter Masala Dosa",120],
-            ["Ghee Podi Paneer Dosa",120],
-            ["Mysore Masala Dosa",120],
-            ["Jini Dosa",120],
-            ["Kadhal Paneer Dosa",130],
-            ["Schezwan Cheese Paneer Dosa",130],
-            ["Cheese Chilli Paneer Dosa",150],
-            ["South City Special Dosa",200],
-            ["Plain Idli (4 pcs)",50],
-            ["Thatte Idli",60],
-            ["Ghee Podi Idli (3 pcs)",70],
-            ["Fried Idli",80],
-            ["Onion Uttapam",80],
-            ["Veg Uttapam",90],
-            ["Ghee Podi Onion Uttapam",100],
-            ["Paneer Uttapam",110],
-            ["Cheese Uttapam",120],
-            ["Ghee Podi Paneer Uttapam",130],
-            ["Veg Omelette",50],
-            ["Poha",50],
-            ["Medhu Vada",60],
-            ["Dahi Vada (2 pcs)",80],
-            ["Idli & Vada Combo",60],
-            ["Sweet Lassi",50],
-            ["Salted Lassi",50],
-            ["Kesar Milk",100],
-            ["Chai",25]
-        ]
-    }
-];
-
-
-// PAGE NAVIGATION
-function hideAllPages() {
-    document.getElementById("homePage").style.display = "none";
-
-    document.querySelectorAll(".page").forEach(page => {
-        page.style.display = "none";
-    });
-}
-
-function showHome() {
-    hideAllPages();
-    document.getElementById("homePage").style.display = "block";
-    displayHomeRestaurants();
-}
-
-function showDiscover() {
-    hideAllPages();
-    document.getElementById("discoverPage").style.display = "block";
-    displayRestaurants(restaurants);
-}
-
-function showDeals() {
-    hideAllPages();
-    document.getElementById("dealsPage").style.display = "block";
-    displayDealRestaurants();
-}
-
-function showRecommendation() {
-    hideAllPages();
-    document.getElementById("recommendationPage").style.display = "block";
-}
-
-function displayHomeRestaurants() {
-    const grid = document.getElementById("homeRestaurants");
-    grid.innerHTML = restaurants.map(r => restaurantCard(r)).join("");
-}
-
-
-// RESTAURANT CARD
-function restaurantCard(r) {
-    return `
-        <div class="restaurant-card" onclick="openRestaurant('${r.id}')">
-            <div style="font-size:45px; padding:15px;">${r.emoji}</div>
-            <div style="padding:15px;">
-                <h3>${r.name}</h3>
-                <p>📍 ${r.location}</p>
-                <p>${r.category}</p>
-                <p>⭐ ${r.rating}</p>
-                <strong>${r.price}</strong>
-                <br><br>
-                <button type="button">View Menu →</button>
-            </div>
-        </div>
-    `;
-}
-
-function displayRestaurants(list) {
-    const grid = document.getElementById("discoverRestaurants");
-    grid.innerHTML = list.map(r => restaurantCard(r)).join("");
-    document.getElementById("resultCount").innerText =
-        list.length + " places found";
-}
-
-function displayDealRestaurants() {
-    document.getElementById("dealRestaurants").innerHTML =
-        restaurants.map(r => restaurantCard(r)).join("");
-}
-
-
-// SEARCH
-function filterRestaurants() {
-    const query = document.getElementById("discoverSearch")
-        .value.toLowerCase().trim();
-
-    const filtered = restaurants.filter(r =>
-        r.name.toLowerCase().includes(query) ||
-        r.category.toLowerCase().includes(query) ||
-        r.location.toLowerCase().includes(query) ||
-        r.menu.some(item => item[0].toLowerCase().includes(query))
-    );
-
-    displayRestaurants(filtered);
-}
-
-function homeSearchFunction() {
-    const query = document.getElementById("homeSearch").value;
-    showDiscover();
-    document.getElementById("discoverSearch").value = query;
-    filterRestaurants();
-}
-
-function searchCategory(category) {
-    showDiscover();
-    document.getElementById("discoverSearch").value = category;
-    filterRestaurants();
-}
-
-function clearSearch() {
-    document.getElementById("discoverSearch").value = "";
-    displayRestaurants(restaurants);
-}
-
-function showAllRestaurants() {
-    clearSearch();
-}
-
-function filterByRating() {
-    displayRestaurants(restaurants.filter(r => r.rating >= 4.0));
-}
-
-function filterByPrice(maxPrice) {
-    const filtered = restaurants.filter(r =>
-        r.menu.some(item => item[1] <= maxPrice)
-    );
-    displayRestaurants(filtered);
-}
-
-
-// RESTAURANT DETAILS
-let currentRestaurantId = null;
-
-function openRestaurant(id) {
-    currentRestaurantId = id;
-    const r = restaurants.find(item => item.id === id);
-
-    if (!r) return;
-
-    hideAllPages();
-    document.getElementById("restaurantPage").style.display = "block";
-
-    document.getElementById("restaurantDetails").innerHTML = `
-        <div class="restaurant-detail">
-            <div style="font-size:65px;">${r.emoji}</div>
-            <h1>${r.name}</h1>
-            <p>📍 ${r.location}</p>
-            <p>${r.category}</p>
-            <p>⭐ ${r.rating}</p>
-            <h3>${r.price}</h3>
-
-            <div class="restaurant-tabs">
-                <button onclick="showMenuTab()">Menu</button>
-                <button onclick="showReviews()">Reviews</button>
-                <button onclick="showPhotos()">Photos</button>
-                <button onclick="showOffers()">Offers</button>
-            </div>
-
-            <div id="restaurantTabContent">
-                ${getMenuHTML(r)}
-            </div>
-        </div>
-    `;
-}
-
-function getMenuHTML(r) {
-    return `
-        <h2>Food Menu</h2>
-        <div class="menu-list">
-            ${r.menu.map(item => `
-                <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    gap:15px;
-                    padding:12px;
-                    border-bottom:1px solid #ddd;
-                ">
-                    <span>${item[0]}</span>
-                    <strong>₹${item[1]}</strong>
-                </div>
-            `).join("")}
-        </div>
-    `;
-}
-
-function showMenuTab() {
-    const r = restaurants.find(item => item.id === currentRestaurantId);
-    document.getElementById("restaurantTabContent").innerHTML =
-        getMenuHTML(r);
-}
-
-function showReviews() {
-    document.getElementById("restaurantTabContent").innerHTML = `
-        <h2>Student Reviews</h2>
-        <p>⭐ Students have rated this outlet ${restaurants.find(r => r.id === currentRestaurantId).rating}/5.</p>
-        <p>Reviews will be available soon.</p>
-    `;
-}
-
-function showPhotos() {
-    document.getElementById("restaurantTabContent").innerHTML = `
-        <h2>Photos</h2>
-        <p>Restaurant photos will be added soon.</p>
-    `;
-}
-
-function showOffers() {
-    document.getElementById("restaurantTabContent").innerHTML = `
-        <h2>Available Offers</h2>
-        <p>Check the Deals page for current student offers.</p>
-    `;
-}
-
-
-// RECOMMENDATION
-let selectedBudget = "";
-let selectedTime = "";
-let selectedFood = "";
-
-function selectOption(button, type, value) {
-    const parent = button.parentElement;
-
-    parent.querySelectorAll("button").forEach(btn => {
-        btn.classList.remove("selected");
-        btn.style.background = "";
-        btn.style.color = "";
-    });
-
-    button.classList.add("selected");
-    button.style.background = "#ff6b35";
-    button.style.color = "white";
-
-    if (type === "budget") selectedBudget = value;
-    if (type === "time") selectedTime = value;
-    if (type === "food") selectedFood = value;
-}
-
-function getRecommendation() {
-    if (!selectedBudget || !selectedTime || !selectedFood) {
-        alert("Please select your budget, time and food preference first!");
-        return;
-    }
-
-    const match = restaurants.find(r =>
-        r.category.toLowerCase().includes(selectedFood.toLowerCase()) ||
-        r.name.toLowerCase().includes(selectedFood.toLowerCase())
-    );
-
-    const result = document.getElementById("recommendationResult");
-
-    if (!match) {
-        result.innerHTML = "<h3>No matching restaurant found. Try another food preference.</h3>";
-        return;
-    }
-
-    const affordableItem = match.menu.find(item =>
-        item[1] <= Number(selectedBudget)
-    );
-
-    result.innerHTML = `
-        <h2>✨ We found something for you!</h2>
-        <h3>${match.emoji} ${match.name}</h3>
-        <p>📍 ${match.location}</p>
-        <p>⭐ ${match.rating}</p>
-        ${affordableItem
-            ? `<p>Try ${affordableItem[0]} for ₹${affordableItem[1]}</p>`
-            : `<p>Some items may be above your selected budget.</p>`
-        }
-        <button onclick="openRestaurant('${match.id}')">View Menu →</button>
-    `;
-}
-
-
-// INITIAL LOAD
-showHome();
-
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
-
