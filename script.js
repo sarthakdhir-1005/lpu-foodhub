@@ -1,7 +1,16 @@
-// ================= RESTAURANT DATA =================
+
+// ==========================================
+// LPU FOODHUB - COMPLETE JAVASCRIPT
+// ==========================================
+
+
+// ==========================================
+// 1. ALL RESTAURANTS AND THEIR MENUS
+// ==========================================
 
 const restaurants = [
 
+    // 1. CAMPUS CAFE
     {
         id: 1,
         name: "Campus Café",
@@ -22,6 +31,7 @@ const restaurants = [
     },
 
 
+    // 2. BURGER POINT
     {
         id: 2,
         name: "Burger Point",
@@ -42,6 +52,7 @@ const restaurants = [
     },
 
 
+    // 3. PIZZA HUB
     {
         id: 3,
         name: "Pizza Hub",
@@ -62,6 +73,7 @@ const restaurants = [
     },
 
 
+    // 4. CHINESE CORNER
     {
         id: 4,
         name: "Chinese Corner",
@@ -79,808 +91,16 @@ const restaurants = [
             ["Fried Rice", 109, 4.2],
             ["Chilli Paneer", 149, 4.4]
         ]
-    }
+    },
 
-];
 
-
-// ================= PAGE SWITCHING =================
-
-function hideAllPages() {
-
-    document.getElementById("homePage").style.display = "none";
-
-    document.getElementById("discoverPage").style.display = "none";
-
-    document.getElementById("restaurantPage").style.display = "none";
-
-    document.getElementById("recommendationPage").style.display = "none";
-
-    document.getElementById("dealsPage").style.display = "none";
-
-}
-
-
-function showHome() {
-
-    hideAllPages();
-
-    document.getElementById("homePage").style.display = "block";
-
-    window.scrollTo(0, 0);
-}
-
-
-function showDiscover() {
-
-    hideAllPages();
-
-    document.getElementById("discoverPage").style.display = "block";
-
-    displayRestaurants(restaurants);
-
-    window.scrollTo(0, 0);
-}
-
-
-function showRecommendation() {
-
-    hideAllPages();
-
-    document.getElementById("recommendationPage").style.display = "block";
-
-    window.scrollTo(0, 0);
-}
-
-
-function showDeals() {
-
-    hideAllPages();
-
-    document.getElementById("dealsPage").style.display = "block";
-
-    displayDealRestaurants();
-
-    window.scrollTo(0, 0);
-}
-
-
-// ================= RESTAURANT CARD =================
-
-function restaurantCard(restaurant) {
-
-    return `
-
-        <div class="restaurant-card">
-
-            <div class="restaurant-image">
-
-                <img
-                    src="${restaurant.image}"
-                    alt="${restaurant.name}"
-                >
-
-                ${
-                    restaurant.sponsored
-                    ?
-                    `<div class="sponsored">
-                        ✨ Sponsored
-                    </div>`
-                    :
-                    ""
-                }
-
-                <button class="heart">
-                    ♡
-                </button>
-
-            </div>
-
-
-            <div class="restaurant-info">
-
-                <div class="restaurant-title">
-
-                    <h3>
-                        ${restaurant.name}
-                    </h3>
-
-                    <span class="rating">
-                        ⭐ ${restaurant.rating}
-                    </span>
-
-                </div>
-
-
-                <p>
-                    ${restaurant.category}
-                    ·
-                    ${restaurant.location}
-                </p>
-
-
-                <div class="restaurant-bottom">
-
-                    <span>
-                        ⏱ ${restaurant.time}
-                    </span>
-
-                    <button
-                        class="view-menu"
-                        onclick="openRestaurant(${restaurant.id})">
-
-                        View Menu →
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-}
-
-
-// ================= DISPLAY RESTAURANTS =================
-
-function displayRestaurants(data) {
-
-    const container =
-        document.getElementById("discoverRestaurants");
-
-    container.innerHTML = "";
-
-    data.forEach(function(restaurant) {
-
-        container.innerHTML +=
-            restaurantCard(restaurant);
-
-    });
-
-    document.getElementById("resultCount").innerText =
-        data.length + " places found";
-}
-
-
-function displayHomeRestaurants() {
-
-    const container =
-        document.getElementById("homeRestaurants");
-
-    container.innerHTML = "";
-
-    restaurants.forEach(function(restaurant) {
-
-        container.innerHTML +=
-            restaurantCard(restaurant);
-
-    });
-
-}
-
-
-function displayDealRestaurants() {
-
-    const container =
-        document.getElementById("dealRestaurants");
-
-    container.innerHTML = "";
-
-    restaurants.slice(0, 3).forEach(function(restaurant) {
-
-        container.innerHTML +=
-            restaurantCard(restaurant);
-
-    });
-
-}
-
-
-// ================= SEARCH =================
-
-function filterRestaurants() {
-
-    const search =
-        document
-        .getElementById("discoverSearch")
-        .value
-        .toLowerCase();
-
-
-    const filtered =
-        restaurants.filter(function(restaurant) {
-
-            return (
-
-                restaurant.name
-                    .toLowerCase()
-                    .includes(search)
-
-                ||
-
-                restaurant.category
-                    .toLowerCase()
-                    .includes(search)
-
-                ||
-
-                restaurant.menu.some(function(food) {
-
-                    return food[0]
-                        .toLowerCase()
-                        .includes(search);
-
-                })
-
-            );
-
-        });
-
-
-    displayRestaurants(filtered);
-
-}
-
-
-function homeSearch() {
-
-    const search =
-        document
-        .getElementById("homeSearch")
-        .value;
-
-
-    if (search.length > 0) {
-
-        showDiscover();
-
-        document
-        .getElementById("discoverSearch")
-        .value = search;
-
-        filterRestaurants();
-
-    }
-
-}
-
-
-function searchCategory(category) {
-
-    showDiscover();
-
-    document
-    .getElementById("discoverSearch")
-    .value = category;
-
-    filterRestaurants();
-
-}
-
-
-// ================= RESTAURANT DETAILS =================
-
-function openRestaurant(id) {
-
-    const restaurant =
-        restaurants.find(function(item) {
-
-            return item.id === id;
-
-        });
-
-
-    hideAllPages();
-
-    document
-        .getElementById("restaurantPage")
-        .style.display = "block";
-
-
-    const container =
-        document.getElementById("restaurantDetails");
-
-
-    container.innerHTML = `
-
-        <div class="restaurant-hero">
-
-            <img
-                src="${restaurant.image}"
-                alt="${restaurant.name}"
-            >
-
-
-            <div class="restaurant-description">
-
-                <small style="color:#ff5a1f;">
-                    ${restaurant.category}
-                </small>
-
-                <h1>
-                    ${restaurant.name}
-                </h1>
-
-                <p>
-                    ${restaurant.description}
-                </p>
-
-
-                <div class="details-meta">
-
-                    <span>
-                        ⭐ ${restaurant.rating}
-                    </span>
-
-                    <span>
-                        📍 ${restaurant.location}
-                    </span>
-
-                    <span>
-                        ⏱ ${restaurant.time}
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="tabs">
-
-            <button onclick="showMenuTab()">
-                Menu
-            </button>
-
-            <button onclick="showReviews()">
-                Reviews
-            </button>
-
-            <button onclick="showPhotos()">
-                Photos
-            </button>
-
-            <button onclick="showOffers()">
-                Offers
-            </button>
-
-        </div>
-
-
-        <div id="restaurantTabContent">
-
-            ${getMenuHTML(restaurant)}
-
-        </div>
-
-    `;
-
-
-    window.scrollTo(0, 0);
-
-}
-
-
-// ================= MENU =================
-
-function getMenuHTML(restaurant) {
-
-    let html = `
-
-        <div class="menu-list">
-
-            <h2 style="margin-bottom:20px;">
-                Popular Menu
-            </h2>
-
-    `;
-
-
-    restaurant.menu.forEach(function(food, index) {
-
-        html += `
-
-            <div class="menu-item">
-
-                <div class="food-icon">
-
-                    ${index % 2 === 0 ? "🍽️" : "🥘"}
-
-                </div>
-
-
-                <div class="menu-item-info">
-
-                    <h3>
-                        ${food[0]}
-                    </h3>
-
-                    <span>
-                        ⭐ ${food[2]}
-                        · Student Favorite
-                    </span>
-
-                </div>
-
-
-                <strong class="menu-price">
-
-                    ₹${food[1]}
-
-                </strong>
-
-            </div>
-
-        `;
-
-    });
-
-
-    html += `</div>`;
-
-    return html;
-
-}
-
-
-// ================= RESTAURANT TABS =================
-
-function showMenuTab() {
-
-    const id =
-        getCurrentRestaurant();
-
-    const restaurant =
-        restaurants.find(r => r.id === id);
-
-    document.getElementById(
-        "restaurantTabContent"
-    ).innerHTML = getMenuHTML(restaurant);
-
-}
-
-
-function showReviews() {
-
-    document.getElementById(
-        "restaurantTabContent"
-    ).innerHTML = `
-
-        <div class="menu-list">
-
-            <h2>
-                Student Reviews
-            </h2>
-
-
-            <div class="menu-item">
-
-                <div class="food-icon">
-                    R
-                </div>
-
-                <div class="menu-item-info">
-
-                    <h3>
-                        Rahul
-                    </h3>
-
-                    <span>
-                        ⭐⭐⭐⭐⭐
-                    </span>
-
-                    <p>
-                        Great taste and good quantity!
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="menu-item">
-
-                <div class="food-icon">
-                    S
-                </div>
-
-                <div class="menu-item-info">
-
-                    <h3>
-                        Simran
-                    </h3>
-
-                    <span>
-                        ⭐⭐⭐⭐
-                    </span>
-
-                    <p>
-                        Prices are student friendly.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="menu-item">
-
-                <div class="food-icon">
-                    A
-                </div>
-
-                <div class="menu-item-info">
-
-                    <h3>
-                        Aman
-                    </h3>
-
-                    <span>
-                        ⭐⭐⭐⭐
-                    </span>
-
-                    <p>
-                        Good option when you're in a hurry.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-}
-
-
-function showPhotos() {
-
-    document.getElementById(
-        "restaurantTabContent"
-    ).innerHTML = `
-
-        <div style="
-            text-align:center;
-            background:white;
-            padding:70px;
-            border-radius:18px;
-        ">
-
-            <div style="font-size:60px;">
-                📸
-            </div>
-
-            <h2>
-                Student Food Photos
-            </h2>
-
-            <p style="color:#777;margin-top:10px;">
-                Real food photographs will appear here.
-            </p>
-
-        </div>
-
-    `;
-
-}
-
-
-function showOffers() {
-
-    document.getElementById(
-        "restaurantTabContent"
-    ).innerHTML = `
-
-        <div style="
-            background:#fff0e8;
-            padding:35px;
-            border-radius:18px;
-            max-width:700px;
-        ">
-
-            <h2>
-                🎉 Student Special
-            </h2>
-
-            <p style="
-                margin:10px 0;
-                color:#666;
-            ">
-
-                Get 10% off on selected items.
-
-            </p>
-
-            <strong style="color:#ff5a1f;">
-
-                FOODHUB10
-
-            </strong>
-
-        </div>
-
-    `;
-
-}
-
-
-// This stores the currently opened restaurant
-
-let currentRestaurantId = null;
-
-
-function getCurrentRestaurant() {
-
-    return currentRestaurantId;
-
-}
-
-
-// Override openRestaurant ID tracking
-
-const originalOpenRestaurant = openRestaurant;
-
-openRestaurant = function(id) {
-
-    currentRestaurantId = id;
-
-    originalOpenRestaurant(id);
-
-};
-
-
-// ================= RECOMMENDATION =================
-
-let selectedBudget = "";
-
-let selectedTime = "";
-
-let selectedFood = "";
-
-
-function selectOption(button, type) {
-
-    const buttons =
-        button.parentElement.querySelectorAll("button");
-
-
-    buttons.forEach(function(btn) {
-
-        btn.classList.remove("selected");
-
-    });
-
-
-    button.classList.add("selected");
-
-
-    if (type === "budget") {
-
-        selectedBudget = button.innerText;
-
-    }
-
-
-    if (type === "time") {
-
-        selectedTime = button.innerText;
-
-    }
-
-
-    if (type === "food") {
-
-        selectedFood = button.innerText;
-
-    }
-
-}
-
-
-function getRecommendation() {
-
-    let result;
-
-
-    if (selectedFood.includes("Pizza")) {
-
-        result = restaurants[2];
-
-    }
-
-    else if (selectedFood.includes("Chinese")) {
-
-        result = restaurants[3];
-
-    }
-
-    else if (selectedFood.includes("Cafe")) {
-
-        result = restaurants[0];
-
-    }
-
-    else {
-
-        result = restaurants[1];
-
-    }
-
-
-    const container =
-        document.getElementById(
-            "recommendationResult"
-        );
-
-
-    container.style.display = "grid";
-
-
-    container.innerHTML = `
-
-        <img
-            src="${result.image}"
-            alt="${result.name}"
-        >
-
-
-        <div class="recommendation-info">
-
-            <small style="color:#ff9a70;">
-                🎯 OUR RECOMMENDATION
-            </small>
-
-            <h2>
-                ${result.name}
-            </h2>
-
-            <p>
-                ${result.description}
-            </p>
-
-            <p style="margin-top:15px;">
-                ⭐ ${result.rating}
-                ·
-                ⏱ ${result.time}
-            </p>
-
-            <button
-                onclick="openRestaurant(${result.id})">
-
-                View Menu →
-
-            </button>
-
-        </div>
-
-    `;
-
-}
-
-
-// ================= INITIAL LOAD =================
-
-displayHomeRestaurants();
-
-showHome();
-// ==========================================
-// NEW RESTAURANTS - NEAR BLOCK 38
-// ==========================================
-
-restaurants.push(
-
-    // 1. KATHI ROLLS
-
+    // 5. KATHI ROLLS
     {
         id: 5,
         name: "Kathi Rolls",
         category: "Rolls & Fast Food",
         location: "Near Block 38",
-        rating: "New",
+        rating: 4.5,
         time: "Nearby",
         image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=800",
         description: "Delicious Veg, Paneer, Chaap and Cheese Rolls.",
@@ -945,22 +165,21 @@ restaurants.push(
     },
 
 
-    // 2. SOUTH CITY CAFE
-
+    // 6. SOUTH CITY CAFE
     {
         id: 6,
         name: "South City Cafe",
         category: "South Indian",
         location: "Near Block 38",
-        rating: "New",
+        rating: 4.6,
         time: "Nearby",
         image: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=800",
         description: "Authentic South Indian food, Dosa, Idli and Uttapam.",
         sponsored: false,
 
         menu: [
-            // DOSA
 
+            // DOSA
             ["Plain Dosa", 60, "—"],
             ["Paper Dosa", 60, "—"],
             ["Butter Dosa", 80, "—"],
@@ -979,14 +198,12 @@ restaurants.push(
             ["South City Special Dosa", 200, "—"],
 
             // IDLI
-
             ["Plain Idli (4 pcs)", 50, "—"],
             ["Thatte Idli", 60, "—"],
             ["Ghee Podi Idli (3 pcs)", 70, "—"],
             ["Fried Idli", 80, "—"],
 
             // UTTAPAM
-
             ["Onion Uttapam", 80, "—"],
             ["Veg Uttapam", 90, "—"],
             ["Ghee Podi Onion Uttapam", 100, "—"],
@@ -995,7 +212,6 @@ restaurants.push(
             ["Ghee Podi Paneer Uttapam", 130, "—"],
 
             // SNACKS
-
             ["Veg Omelette", 50, "—"],
             ["Poha", 50, "—"],
             ["Medhu Vada", 60, "—"],
@@ -1003,7 +219,6 @@ restaurants.push(
             ["Idli & Vada Combo", 60, "—"],
 
             // DRINKS
-
             ["Sweet Lassi", 50, "—"],
             ["Salted Lassi", 50, "—"],
             ["Kesar Milk", 100, "—"],
@@ -1011,25 +226,228 @@ restaurants.push(
         ]
     }
 
-);
+];
 
 
 // ==========================================
-// UPDATE HOME PAGE
+// 2. PAGE SWITCHING
 // ==========================================
 
-displayHomeRestaurants();
+function hideAllPages() {
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("discoverPage").style.display = "none";
+    document.getElementById("restaurantPage").style.display = "none";
+    document.getElementById("recommendationPage").style.display = "none";
+    document.getElementById("dealsPage").style.display = "none";
+
+}
+
+
+function showHome() {
+
+    hideAllPages();
+
+    document.getElementById("homePage").style.display = "block";
+
+    displayHomeRestaurants();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function showDiscover() {
+
+    hideAllPages();
+
+    document.getElementById("discoverPage").style.display = "block";
+
+    document.getElementById("discoverSearch").value = "";
+
+    displayRestaurants(restaurants);
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function showRecommendation() {
+
+    hideAllPages();
+
+    document.getElementById("recommendationPage").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function showDeals() {
+
+    hideAllPages();
+
+    document.getElementById("dealsPage").style.display = "block";
+
+    displayDealRestaurants();
+
+    window.scrollTo(0, 0);
+
+}
 
 
 // ==========================================
-// SEARCH BY LOCATION ALSO
+// 3. RESTAURANT CARDS
+// ==========================================
+
+function restaurantCard(restaurant) {
+
+    return `
+
+        <div class="restaurant-card">
+
+            <div class="restaurant-image">
+
+                <img
+                    src="${restaurant.image}"
+                    alt="${restaurant.name}"
+                >
+
+                ${
+                    restaurant.sponsored
+                    ? `<div class="sponsored">✨ Sponsored</div>`
+                    : ""
+                }
+
+                <button class="heart" type="button"
+                    onclick="toggleFavorite(event, ${restaurant.id})">
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="restaurant-info">
+
+                <div class="restaurant-title">
+
+                    <h3>${restaurant.name}</h3>
+
+                    <span class="rating">
+                        ⭐ ${restaurant.rating}
+                    </span>
+
+                </div>
+
+
+                <p>
+                    ${restaurant.category}
+                    ·
+                    ${restaurant.location}
+                </p>
+
+
+                <div class="restaurant-bottom">
+
+                    <span>
+                        ⏱ ${restaurant.time}
+                    </span>
+
+                    <button
+                        class="view-menu"
+                        onclick="openRestaurant(${restaurant.id})">
+
+                        View Menu →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================
+// 4. DISPLAY RESTAURANTS
+// ==========================================
+
+function displayRestaurants(data) {
+
+    const container = document.getElementById("discoverRestaurants");
+
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+
+        container.innerHTML = `
+            <div style="padding:30px;text-align:center;">
+                <h2>😕 No restaurants found</h2>
+                <p>Try searching for another food or restaurant.</p>
+            </div>
+        `;
+
+    } else {
+
+        data.forEach(function(restaurant) {
+
+            container.innerHTML += restaurantCard(restaurant);
+
+        });
+
+    }
+
+    document.getElementById("resultCount").innerText =
+        data.length + " places found";
+
+}
+
+
+function displayHomeRestaurants() {
+
+    const container = document.getElementById("homeRestaurants");
+
+    container.innerHTML = "";
+
+    restaurants.forEach(function(restaurant) {
+
+        container.innerHTML += restaurantCard(restaurant);
+
+    });
+
+}
+
+
+function displayDealRestaurants() {
+
+    const container = document.getElementById("dealRestaurants");
+
+    container.innerHTML = "";
+
+    restaurants.slice(0, 3).forEach(function(restaurant) {
+
+        container.innerHTML += restaurantCard(restaurant);
+
+    });
+
+}
+
+
+// ==========================================
+// 5. SEARCH RESTAURANTS AND FOOD
 // ==========================================
 
 function filterRestaurants() {
 
     const search = document
         .getElementById("discoverSearch")
-        .value.toLowerCase();
+        .value
+        .toLowerCase()
+        .trim();
 
     const filtered = restaurants.filter(function(restaurant) {
 
@@ -1042,7 +460,9 @@ function filterRestaurants() {
             restaurant.location.toLowerCase().includes(search) ||
 
             restaurant.menu.some(function(food) {
+
                 return food[0].toLowerCase().includes(search);
+
             })
 
         );
@@ -1052,3 +472,606 @@ function filterRestaurants() {
     displayRestaurants(filtered);
 
 }
+
+
+function homeSearch() {
+
+    const search = document.getElementById("homeSearch").value;
+
+    hideAllPages();
+
+    document.getElementById("discoverPage").style.display = "block";
+
+    document.getElementById("discoverSearch").value = search;
+
+    filterRestaurants();
+
+}
+
+
+function searchCategory(category) {
+
+    hideAllPages();
+
+    document.getElementById("discoverPage").style.display = "block";
+
+    document.getElementById("discoverSearch").value = category;
+
+    filterRestaurants();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ==========================================
+// 6. FAVORITE RESTAURANTS
+// ==========================================
+
+const favoriteRestaurants = new Set();
+
+function toggleFavorite(event, id) {
+
+    event.stopPropagation();
+
+    const button = event.currentTarget;
+
+    if (favoriteRestaurants.has(id)) {
+
+        favoriteRestaurants.delete(id);
+
+        button.innerText = "♡";
+
+    } else {
+
+        favoriteRestaurants.add(id);
+
+        button.innerText = "♥";
+
+    }
+
+}
+
+
+// ==========================================
+// 7. OPEN RESTAURANT DETAILS
+// ==========================================
+
+let currentRestaurantId = null;
+
+
+function openRestaurant(id) {
+
+    const restaurant = restaurants.find(function(item) {
+
+        return item.id === id;
+
+    });
+
+    if (!restaurant) return;
+
+    currentRestaurantId = id;
+
+    hideAllPages();
+
+    document.getElementById("restaurantPage").style.display = "block";
+
+    const container = document.getElementById("restaurantDetails");
+
+    container.innerHTML = `
+
+        <div class="restaurant-hero">
+
+            <img
+                src="${restaurant.image}"
+                alt="${restaurant.name}"
+            >
+
+            <div class="restaurant-description">
+
+                <small style="color:#ff5a1f;">
+                    ${restaurant.category}
+                </small>
+
+                <h1>${restaurant.name}</h1>
+
+                <p>${restaurant.description}</p>
+
+                <div class="details-meta">
+
+                    <span>⭐ ${restaurant.rating}</span>
+
+                    <span>📍 ${restaurant.location}</span>
+
+                    <span>⏱ ${restaurant.time}</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="tabs">
+
+            <button onclick="showMenuTab()">Menu</button>
+
+            <button onclick="showReviews()">Reviews</button>
+
+            <button onclick="showPhotos()">Photos</button>
+
+            <button onclick="showOffers()">Offers</button>
+
+        </div>
+
+
+        <div id="restaurantTabContent">
+
+            ${getMenuHTML(restaurant)}
+
+        </div>
+
+    `;
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ==========================================
+// 8. RESTAURANT MENU
+// ==========================================
+
+function getMenuHTML(restaurant) {
+
+    let html = `
+
+        <div class="menu-list">
+
+            <h2 style="margin-bottom:20px;">
+                Complete Food Menu
+            </h2>
+
+            <p style="color:#777;margin-bottom:20px;">
+                ${restaurant.menu.length} food items available
+            </p>
+
+    `;
+
+    restaurant.menu.forEach(function(food, index) {
+
+        const rating = food[2] || "—";
+
+        html += `
+
+            <div class="menu-item">
+
+                <div class="food-icon">
+
+                    ${index % 2 === 0 ? "🍽️" : "🥘"}
+
+                </div>
+
+                <div class="menu-item-info">
+
+                    <h3>${food[0]}</h3>
+
+                    <span>
+                        ${rating !== "—" ? "⭐ " + rating : "Student Menu"}
+                    </span>
+
+                </div>
+
+                <strong class="menu-price">
+                    ₹${food[1]}
+                </strong>
+
+            </div>
+
+        `;
+
+    });
+
+    html += `</div>`;
+
+    return html;
+
+}
+
+
+// ==========================================
+// 9. RESTAURANT TABS
+// ==========================================
+
+function showMenuTab() {
+
+    const restaurant = restaurants.find(function(r) {
+
+        return r.id === currentRestaurantId;
+
+    });
+
+    if (!restaurant) return;
+
+    document.getElementById("restaurantTabContent").innerHTML =
+        getMenuHTML(restaurant);
+
+}
+
+
+function showReviews() {
+
+    document.getElementById("restaurantTabContent").innerHTML = `
+
+        <div class="menu-list">
+
+            <h2>Student Reviews</h2>
+
+            <div class="menu-item">
+
+                <div class="food-icon">R</div>
+
+                <div class="menu-item-info">
+
+                    <h3>Rahul</h3>
+
+                    <span>⭐⭐⭐⭐⭐</span>
+
+                    <p>Great taste and good quantity!</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="menu-item">
+
+                <div class="food-icon">S</div>
+
+                <div class="menu-item-info">
+
+                    <h3>Simran</h3>
+
+                    <span>⭐⭐⭐⭐</span>
+
+                    <p>Prices are student friendly.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="menu-item">
+
+                <div class="food-icon">A</div>
+
+                <div class="menu-item-info">
+
+                    <h3>Aman</h3>
+
+                    <span>⭐⭐⭐⭐</span>
+
+                    <p>Good option when you're in a hurry.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function showPhotos() {
+
+    document.getElementById("restaurantTabContent").innerHTML = `
+
+        <div style="
+            text-align:center;
+            background:white;
+            padding:70px;
+            border-radius:18px;
+        ">
+
+            <div style="font-size:60px;">📸</div>
+
+            <h2>Student Food Photos</h2>
+
+            <p style="color:#777;margin-top:10px;">
+                Real food photographs will appear here.
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+function showOffers() {
+
+    document.getElementById("restaurantTabContent").innerHTML = `
+
+        <div style="
+            background:#fff0e8;
+            padding:35px;
+            border-radius:18px;
+            max-width:700px;
+        ">
+
+            <h2>🎉 Student Special</h2>
+
+            <p style="margin:10px 0;color:#666;">
+                Get 10% off on selected items.
+            </p>
+
+            <strong style="color:#ff5a1f;">
+                FOODHUB10
+            </strong>
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================
+// 10. FOOD RECOMMENDATION SYSTEM
+// ==========================================
+
+let selectedBudget = "";
+let selectedTime = "";
+let selectedFood = "";
+
+
+function selectOption(button, type) {
+
+    const buttons = button.parentElement.querySelectorAll("button");
+
+    buttons.forEach(function(btn) {
+
+        btn.classList.remove("selected");
+
+    });
+
+    button.classList.add("selected");
+
+    if (type === "budget") {
+
+        selectedBudget = button.innerText;
+
+    }
+
+    if (type === "time") {
+
+        selectedTime = button.innerText;
+
+    }
+
+    if (type === "food") {
+
+        selectedFood = button.innerText;
+
+    }
+
+}
+
+
+function getRecommendation() {
+
+    if (!selectedBudget || !selectedTime || !selectedFood) {
+
+        alert("Please select your budget, time and food preference!");
+
+        return;
+
+    }
+
+    const budget = selectedBudget.includes("100")
+        ? 100
+        : selectedBudget.includes("200")
+        ? 200
+        : 999999;
+
+    const foodPreference = selectedFood
+        .replace(/^[^\w]+/, "")
+        .trim()
+        .toLowerCase();
+
+    let matchingRestaurants = restaurants.filter(function(restaurant) {
+
+        const category = restaurant.category.toLowerCase();
+
+        const name = restaurant.name.toLowerCase();
+
+        if (foodPreference.includes("burger")) {
+            return category.includes("burger");
+        }
+
+        if (foodPreference.includes("pizza")) {
+            return category.includes("pizza");
+        }
+
+        if (foodPreference.includes("chinese")) {
+            return category.includes("chinese");
+        }
+
+        if (foodPreference.includes("cafe")) {
+            return category.includes("cafe") || name.includes("cafe");
+        }
+
+        return true;
+
+    });
+
+    let suitable = matchingRestaurants.filter(function(restaurant) {
+
+        return restaurant.menu.some(function(food) {
+
+            return food[1] <= budget;
+
+        });
+
+    });
+
+    if (suitable.length === 0) {
+
+        suitable = matchingRestaurants;
+
+    }
+
+    if (suitable.length === 0) {
+
+        suitable = restaurants;
+
+    }
+
+    const result = suitable[0];
+
+    const suitableFood = result.menu.find(function(food) {
+
+        return food[1] <= budget;
+
+    });
+
+    const container = document.getElementById("recommendationResult");
+
+    container.style.display = "grid";
+
+    container.innerHTML = `
+
+        <img
+            src="${result.image}"
+            alt="${result.name}"
+        >
+
+        <div class="recommendation-info">
+
+            <small style="color:#ff9a70;">
+                🎯 OUR RECOMMENDATION
+            </small>
+
+            <h2>${result.name}</h2>
+
+            <p>${result.description}</p>
+
+            <p style="margin-top:15px;">
+                ⭐ ${result.rating}
+                ·
+                ⏱ ${result.time}
+            </p>
+
+            ${
+                suitableFood
+                ? `<h3 style="margin-top:12px;">
+                    Try: ${suitableFood[0]} – ₹${suitableFood[1]}
+                   </h3>`
+                : ""
+            }
+
+            <button onclick="openRestaurant(${result.id})">
+                View Menu →
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================
+// 11. DISCOVER FILTER BUTTONS
+// ==========================================
+
+function setupFilters() {
+
+    const filterButtons = document.querySelectorAll(".filters button");
+
+    filterButtons.forEach(function(button) {
+
+        button.onclick = function() {
+
+            const filter = button.innerText.trim();
+
+            let filtered = restaurants;
+
+            if (filter === "Under ₹100") {
+
+                filtered = restaurants.filter(function(restaurant) {
+
+                    return restaurant.menu.some(function(food) {
+
+                        return food[1] < 100;
+
+                    });
+
+                });
+
+            }
+
+            else if (filter.includes("4.0")) {
+
+                filtered = restaurants.filter(function(restaurant) {
+
+                    return typeof restaurant.rating === "number"
+                        && restaurant.rating >= 4.0;
+
+                });
+
+            }
+
+            else if (filter === "Nearby") {
+
+                filtered = restaurants.filter(function(restaurant) {
+
+                    return restaurant.location.toLowerCase().includes("block 38");
+
+                });
+
+            }
+
+            else if (filter === "All") {
+
+                filtered = restaurants;
+
+            }
+
+            else if (filter === "Open Now") {
+
+                alert("Outlet opening hours are not available yet.");
+
+                return;
+
+            }
+
+            displayRestaurants(filtered);
+
+        };
+
+    });
+
+}
+
+
+// ==========================================
+// 12. INITIAL WEBSITE LOAD
+// ==========================================
+
+displayHomeRestaurants();
+
+displayRestaurants(restaurants);
+
+displayDealRestaurants();
+
+setupFilters();
+
+showHome();
+
+
+// ==========================================
+// LPU FOODHUB JAVASCRIPT COMPLETE
+// ==========================================
